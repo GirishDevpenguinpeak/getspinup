@@ -1,0 +1,93 @@
+/* Design tokens — neutral base with accents pulled straight from the SpinUp logo (#db4040 → #ffd779) */
+:root {
+  --bg: #fafafa;
+  --bg-soft: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #ffffff;
+  --border: rgba(26, 26, 26, 0.11);
+  --border-strong: rgba(26, 26, 26, 0.2);
+  --text: #1a1a1a;
+  --muted: #5f5c55;
+  --muted-2: #8b877d;
+
+  /* Brand — exact logo colours */
+  --brand-red: #db4040;
+  --brand-gold: #ffd779;
+  --brand-red-rgb: 219, 64, 64;
+  --brand-gold-rgb: 255, 215, 121;
+  --brand-gradient: linear-gradient(246deg, #db4040 35%, #ffd779 78%);
+  --button-bg: linear-gradient(120deg, #c93434, #db4040);
+
+  /* Accents */
+  --accent: #db4040;
+  --accent-soft: #b93333;
+  --accent-glow: rgba(219, 64, 64, 0.24);
+  --accent-rgb: 219, 64, 64;
+  --gold: #ffd779;
+  --gold-rgb: 255, 215, 121;
+  --green: #2f8f6b;
+  --blue: #4a6fa5;
+  --purple: #7a6a9c;
+  --ink-rgb: 26, 26, 26;
+  --danger: #b3261e;
+  --header-bg: rgba(250, 250, 250, 0.93);
+  --gradient-text: linear-gradient(100deg, #1a1a1a 8%, #db4040 58%, #ffd779 98%);
+
+  /* Spacing scale — one 8px-based rhythm for the whole site */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 88px;
+  --space-11: 136px;
+  --section-y: var(--space-10);
+  --section-y-sm: var(--space-9);
+  --page-top: var(--space-11);
+  --page-bottom: var(--space-9);
+  --heading-gap: var(--space-8);
+  --grid-gap: var(--space-5);
+  --card-pad: var(--space-5);
+  --panel-pad: var(--space-6);
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 20px 60px rgba(26, 26, 26, 0.1);
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Dark theme — same logo accents, inverted neutrals */
+:root[data-theme='dark'] {
+  --bg: #1a1a1a;
+  --bg-soft: #222222;
+  --surface: #282828;
+  --surface-2: #303030;
+  --surface-3: #383838;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #ffffff;
+  --muted: #b9b4a8;
+  --muted-2: #8e8a80;
+
+  --accent: #db4040;
+  --accent-soft: #ff857c;
+  --accent-glow: rgba(219, 64, 64, 0.26);
+  --accent-rgb: 219, 64, 64;
+  --gold: #ffd779;
+  --gold-rgb: 255, 215, 121;
+  --green: #4cc49a;
+  --blue: #7ea6dc;
+  --purple: #b3a2d6;
+  --ink-rgb: 255, 255, 255;
+  --danger: #ff8a80;
+  --header-bg: rgba(26, 26, 26, 0.93);
+  --gradient-text: linear-gradient(100deg, #ffffff 8%, #ff857c 58%, #ffd779 98%);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
