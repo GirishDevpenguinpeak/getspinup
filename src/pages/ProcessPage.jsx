@@ -2,6 +2,8 @@ import PageHero from '../components/ui/PageHero'
 import Process from '../components/sections/Process'
 import FinalCTA from '../components/sections/FinalCTA'
 
+
+
 export default function ProcessPage() {
   return (
     <>
@@ -16,3 +18,4 @@ export default function ProcessPage() {
     </>
   )
 }
+
