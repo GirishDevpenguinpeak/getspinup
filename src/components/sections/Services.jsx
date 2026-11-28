@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import SectionHeading from '../ui/SectionHeading'
 import Icon from '../ui/Icon'
-import { serviceCategories, totalServices } from '../../data/services'
+import { serviceCategories, totalCategories, totalServices } from '../../data/services'
 
 function ServiceCard({ service, categoryId, expanded, onToggle }) {
   const id = `${categoryId}-${service.title}`
@@ -49,7 +49,7 @@ export default function Services({ showHeading = true }) {
             eyebrow="Our services"
             title="Everything Your Business Needs,"
             highlight="Under One Roof"
-            subtitle={`${totalServices} specialized services across 10 categories — from an MVP app to a full enterprise platform.`}
+            subtitle={`${totalServices} specialized services across ${totalCategories} categories — from an MVP app to a full enterprise platform.`}
           />
         )}
 

@@ -8,8 +8,8 @@ export default function NotFoundPage() {
         <h1>Page not found</h1>
         <p>The page you’re looking for doesn’t exist or may have moved.</p>
         <div className="not-found__actions">
-          <Button to="/" icon="home">Back to home</Button>
-          <Button to="/case-studies" variant="ghost" icon="arrow-up-right">View case studies</Button>
+          <Button to="/case-studies" icon="arrow-up-right">View case studies</Button>
+          <Button to="/services" variant="ghost" icon="layers">Explore services</Button>
         </div>
       </div>
     </section>

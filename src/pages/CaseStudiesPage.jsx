@@ -4,23 +4,20 @@ import PageHero from '../components/ui/PageHero'
 import Icon from '../components/ui/Icon'
 import Button from '../components/ui/Button'
 import { caseStudies, caseStudyCategories } from '../data/caseStudies'
+import { heroVisuals } from '../data/heroVisuals'
 
 function CaseStudyCard({ study, index }) {
   return (
     <Link to={`/case-studies/${study.slug}`} className={`case-card reveal d${index % 3}`}>
-      <div className="case-card__top">
-        <span className="case-card__category">{study.categoryLabel}</span>
-        <span className="case-card__year">{study.year}</span>
+      <div className="case-card__media">
+        <img src={study.image} alt={`${study.client} case study`} loading="lazy" />
       </div>
       <h2>{study.title}</h2>
-      <p className="case-card__client"><Icon name="map-pin" size={14} /> {study.client} · {study.industry}</p>
       <p className="case-card__summary">{study.summary}</p>
-      <div className="case-card__results">
-        {study.results.map((result) => (
-          <div key={result.label}><strong>{result.value}</strong><span>{result.label}</span></div>
-        ))}
-      </div>
-      <span className="case-card__link">View case study <Icon name="arrow-up-right" size={16} /></span>
+      <span className="case-card__link">
+        <span className="case-card__link-icon"><Icon name="arrow-up-right" size={17} /></span>
+        View Case Study
+      </span>
     </Link>
   )
 }
@@ -36,6 +33,7 @@ export default function CaseStudiesPage() {
         title="Case"
         highlight="Studies."
         subtitle={`Real searches, real constraints, measurable outcomes. Browse ${caseStudies.length} SEO case studies across local search, AI visibility, content and conversion.`}
+        visual={heroVisuals.caseStudies}
       />
 
       <section className="section case-page">

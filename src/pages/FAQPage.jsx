@@ -1,6 +1,6 @@
 import PageHero from '../components/ui/PageHero'
-import FAQ from '../components/sections/FAQ'
 import FinalCTA from '../components/sections/FinalCTA'
+import { heroVisuals } from '../data/heroVisuals'
 
 export default function FAQPage() {
   return (
@@ -9,9 +9,9 @@ export default function FAQPage() {
         eyebrow="FAQ"
         title="Questions,"
         highlight="Answered."
-        subtitle="Everything you need to know about working with us — timelines, costs, IP, communication and support."
+        subtitle="Everything you need to know about working with us — timelines, costs, packages, reporting and support."
+        visual={heroVisuals.faq}
       />
-      <FAQ showHeading={false} />
       <FinalCTA />
     </>
   )

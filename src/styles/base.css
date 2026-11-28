@@ -134,6 +134,16 @@ svg { display: block; flex-shrink: 0; }
   to { -webkit-transform: translate3d(-24px, 18px, 0) scale(1.15); opacity: 1; }
 }
 @-webkit-keyframes detailsIn { from { opacity: 0; -webkit-transform: translateY(-6px); } to { opacity: 1; -webkit-transform: none; } }
+@-webkit-keyframes orbitSpin { to { -webkit-transform: rotate(360deg); } }
+@-webkit-keyframes corePulse { 50% { -webkit-transform: scale(1.07); } }
+@-webkit-keyframes nodeFloat { 50% { -webkit-transform: translateY(-9px); } }
+@-webkit-keyframes nodeScan {
+  0% { border-color: var(--border); }
+  1.2%, 3.4% { border-color: rgba(var(--brand-red-rgb), .95); }
+  5%, 100% { border-color: var(--border); }
+}
+@-webkit-keyframes techPulse { from { -webkit-transform: scale(.85); opacity: .9; } to { -webkit-transform: scale(1.35); opacity: 0; } }
+@-webkit-keyframes techLineIn { from { opacity: 0; -webkit-transform: translateX(-8px); } to { opacity: 1; -webkit-transform: none; } }
 
 .page-enter { -webkit-animation: pageIn .5s cubic-bezier(.22, 1, .36, 1) both; }
 .hero__eyebrow { -webkit-animation: heroIn .65s cubic-bezier(.22, 1, .36, 1) .05s both; }
@@ -142,9 +152,15 @@ svg { display: block; flex-shrink: 0; }
 .hero__lead { -webkit-animation-delay: .2s; }
 .hero__actions { -webkit-animation-delay: .28s; }
 .hero__meta { -webkit-animation-delay: .36s; }
-.dashboard-preview { -webkit-animation: panelIn .9s cubic-bezier(.22, 1, .36, 1) .18s both; }
-.dashboard-preview__glow { -webkit-animation: glowDrift 10s ease-in-out infinite alternate; }
-.chart__bar { -webkit-animation: barGrow .85s cubic-bezier(.22, 1, .36, 1) both; -webkit-transform-origin: bottom center; }
+.hero-tech { -webkit-animation: panelIn .9s cubic-bezier(.22, 1, .36, 1) .18s both; }
+.hero-tech__glow { -webkit-animation: glowDrift 10s ease-in-out infinite alternate; }
+.hero-tech__ring--outer { -webkit-animation: orbitSpin 28s linear infinite; }
+.hero-tech__ring--inner { -webkit-animation: orbitSpin 18s linear infinite reverse; }
+.hero-tech__pulse-ring { -webkit-animation: techPulse 3.2s ease-out infinite; }
+.hero-tech__core { -webkit-animation: corePulse 3.6s ease-in-out infinite; }
+.hero-tech__node { -webkit-animation: nodeFloat 5s ease-in-out var(--float-delay, 0s) infinite, nodeScan 28s linear calc(var(--scan-at, 56s) - 28s) infinite; }
+.hero-tech__terminal { -webkit-animation: panelIn .9s cubic-bezier(.22, 1, .36, 1) .3s both; }
+.hero-tech__terminal-body p { -webkit-animation: techLineIn .55s ease both; }
 .gradient-text { -webkit-animation: gradientShift 9s ease-in-out infinite alternate; }
 .page-hero__top { -webkit-animation: heroIn .6s cubic-bezier(.22, 1, .36, 1) both; }
 .page-hero h1 { -webkit-animation: heroIn .75s cubic-bezier(.22, 1, .36, 1) .08s both; }
@@ -152,16 +168,32 @@ svg { display: block; flex-shrink: 0; }
 .final-cta::before { -webkit-animation: glowDrift 12s ease-in-out infinite alternate; }
 .service-card__details:not([hidden]) { -webkit-animation: detailsIn .32s cubic-bezier(.22, 1, .36, 1) both; }
 
+/* Accessibility fallback. The app adds .motion-on by default so the animated
+   preview works everywhere; ?motion=off keeps the native reduced behaviour. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after {
     animation-duration: .01ms !important; animation-delay: 0ms !important;
     animation-iteration-count: 1 !important; transition-duration: .01ms !important;
     -webkit-animation-duration: .01ms !important; -webkit-animation-delay: 0ms !important;
     -webkit-animation-iteration-count: 1 !important; -webkit-transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal, .hero__eyebrow, .hero h1, .hero__lead, .hero__actions, .hero__meta,
-  .dashboard-preview, .page-enter, .page-hero__top, .page-hero h1, .page-hero p, .chart__bar {
+  html:not(.motion-on) .reveal, html:not(.motion-on) .hero__eyebrow,
+  html:not(.motion-on) .hero h1, html:not(.motion-on) .hero__lead,
+  html:not(.motion-on) .hero__actions, html:not(.motion-on) .hero__meta,
+  html:not(.motion-on) .hero-tech, html:not(.motion-on) .hero-tech__core,
+  html:not(.motion-on) .hero-tech__node, html:not(.motion-on) .hero-tech__ring,
+  html:not(.motion-on) .hero-tech__pulse-ring, html:not(.motion-on) .hero-tech__terminal,
+  html:not(.motion-on) .hero-tech__terminal-body p, html:not(.motion-on) .page-enter,
+  html:not(.motion-on) .page-hero__top, html:not(.motion-on) .page-hero h1,
+  html:not(.motion-on) .page-hero p, html:not(.motion-on) .page-hero__visual,
+  html:not(.motion-on) .orbit-field__ring, html:not(.motion-on) .orbit-field__core,
+  html:not(.motion-on) .orbit-node, html:not(.motion-on) .page-hero__stat,
+  html:not(.motion-on) .case-detail__hero-visual,
+  html:not(.motion-on) .case-detail__hero-visual > img,
+  html:not(.motion-on) .case-detail__chip, html:not(.motion-on) .growth-dashboard,
+  html:not(.motion-on) .growth-dashboard__card, html:not(.motion-on) .growth-dashboard__chip,
+  html:not(.motion-on) .growth-dashboard__stage b {
     opacity: 1 !important; transform: none !important;
   }
 }

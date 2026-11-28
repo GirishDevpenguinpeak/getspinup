@@ -333,6 +333,124 @@ export const serviceCategories = [
       },
     ],
   },
+  {
+    id: 'zoho',
+    title: 'Zoho',
+    icon: 'cloud',
+    intro:
+      'Zoho implementation, customization and integration — CRM, books, people, desk and creator connected into one workflow.',
+    services: [
+      {
+        title: 'Zoho CRM Implementation',
+        description: 'Zoho CRM setup, customization and data migration built around how your sales team actually works.',
+        features: ['Lead & Deal Pipelines', 'Workflow Automation', 'Territory Management', 'CRM Data Migration', 'Zoho Analytics'],
+      },
+      {
+        title: 'Zoho Books & Accounting',
+        description: 'Automated invoicing, reconciliation and reporting with Zoho Books integrated to your payments and bank.',
+        features: ['Invoice Automation', 'Bank Reconciliation', 'Multi-Currency', 'Tax & GST Reporting', 'Payment Gateway Sync'],
+      },
+      {
+        title: 'Zoho Creator Apps',
+        description: 'Low-code business apps built on Zoho Creator for custom workflows, data capture and mobile field teams.',
+        features: ['Custom Modules', 'Workflow Builders', 'Mobile-Ready Apps', 'Deluge Scripting', 'Database Integration'],
+      },
+      {
+        title: 'Zoho Integration & API',
+        description: 'Connect Zoho with ERP, e-commerce, marketing and support tools using Zoho Flow, APIs and webhooks.',
+        features: ['Zoho Flow', 'REST API Integration', 'Webhooks', 'ERP / Shopify Sync', 'Scheduled Data Sync'],
+      },
+      {
+        title: 'Zoho Desk & Support',
+        description: 'A support desk that routes tickets, tracks SLAs and gives your team a complete customer history.',
+        features: ['Ticket Automation', 'SLA Management', 'Multi-Channel Inbox', 'Knowledge Base', 'CSAT Reporting'],
+      },
+      {
+        title: 'Zoho One Rollout',
+        description: 'Organization-wide Zoho One rollout covering app selection, security, onboarding and team training.',
+        features: ['App Selection', 'User Onboarding', 'Security & Roles', 'Team Training', 'Ongoing Support'],
+      },
+    ],
+  },
+  {
+    id: 'odoo',
+    title: 'Odoo',
+    icon: 'database',
+    intro:
+      'Odoo implementation and customization for ERP, CRM, sales, inventory, accounting and manufacturing — tuned to your processes.',
+    services: [
+      {
+        title: 'Odoo ERP Implementation',
+        description: 'End-to-end Odoo rollout from module planning and configuration to data migration and go-live support.',
+        features: ['Module Selection', 'Company Setup', 'Data Migration', 'Chart of Accounts', 'Go-Live Support'],
+      },
+      {
+        title: 'Odoo Customization',
+        description: 'Custom modules, views, reports and automations that make Odoo fit your business instead of the reverse.',
+        features: ['Custom Modules', 'Views & Reports', 'Workflow Automation', 'Odoo Studio', 'Access Control'],
+      },
+      {
+        title: 'Odoo CRM & Sales',
+        description: 'Sales pipelines, quotations and order management configured for faster follow-up and clearer forecasting.',
+        features: ['Lead Management', 'Quotations & Orders', 'Sales Pipelines', 'Subscription Billing', 'Sales Analytics'],
+      },
+      {
+        title: 'Odoo Inventory & Manufacturing',
+        description: 'Stock, warehouse and production workflows with BOMs, work orders and real-time traceability.',
+        features: ['Stock & Warehouses', 'BOM & Work Orders', 'MRP Planning', 'Barcode Scanning', 'Batch & Serial Tracking'],
+      },
+      {
+        title: 'Odoo Accounting & Finance',
+        description: 'Invoicing, bank reconciliation, multi-currency and statutory reporting configured in Odoo Accounting.',
+        features: ['Invoicing', 'Bank Reconciliation', 'Multi-Currency', 'Tax Reports', 'Fiscal Years'],
+      },
+      {
+        title: 'Odoo Migration & Integration',
+        description: 'Version upgrades, legacy data imports and integrations with payment, e-commerce and third-party systems.',
+        features: ['Version Upgrades', 'Legacy Data Import', 'Payment Gateway', 'E-Commerce Sync', 'Third-Party APIs'],
+      },
+    ],
+  },
+  {
+    id: 'ghl',
+    title: 'GoHighLevel',
+    icon: 'zap',
+    intro:
+      'GoHighLevel setup, funnels and automation for agencies and growth teams — CRM, pipelines, campaigns and reporting in one place.',
+    services: [
+      {
+        title: 'GHL Account Setup & Onboarding',
+        description: 'Agency and sub-account configuration, domains, email, pipelines and permissions — ready for your team.',
+        features: ['Agency / Sub-Account Setup', 'Domain & Email Config', 'Pipeline Configuration', 'Team Permissions', 'Onboarding Training'],
+      },
+      {
+        title: 'GHL Funnel & Website Builder',
+        description: 'High-converting funnels, landing pages and booking pages designed for speed and mobile-first UX.',
+        features: ['Sales Funnels', 'Landing Pages', 'Survey & Form Pages', 'Calendar Booking Pages', 'Mobile Optimization'],
+      },
+      {
+        title: 'GHL Automation & Workflows',
+        description: 'Lead nurture, SMS and email sequences, triggers and pipeline automations that follow up on autopilot.',
+        features: ['Lead Nurture Campaigns', 'SMS & Email Sequences', 'Trigger Workflows', 'Pipeline Automation', 'No-Show Follow-Ups'],
+      },
+      {
+        title: 'GHL CRM & Pipelines',
+        description: 'Custom pipelines, lead scoring and opportunity stages that mirror your real sales process.',
+        features: ['Custom Pipelines', 'Lead Scoring', 'Opportunity Stages', 'Task Automation', 'Contact Management'],
+      },
+      {
+        title: 'GHL Campaigns & Integrations',
+        description: 'Multi-channel campaigns and integrations with ads, payments, webhooks and external APIs.',
+        features: ['SMS & Email Campaigns', 'Facebook / Google Lead Ads', 'Stripe & Payment Links', 'Webhook Integrations', 'Third-Party API Sync'],
+      },
+      {
+        title: 'GHL Reporting & White-Label',
+        description: 'Custom dashboards, client-ready reports, call tracking, reputation management and white-label branding.',
+        features: ['Custom Dashboards', 'Client Reporting', 'Call Tracking', 'Reputation Management', 'White-Label Branding'],
+      },
+    ],
+  },
 ]
 
+export const totalCategories = serviceCategories.length
 export const totalServices = serviceCategories.reduce((sum, category) => sum + category.services.length, 0)

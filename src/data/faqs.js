@@ -34,4 +34,14 @@ export const faqs = [
     answer:
       'Healthcare & telemedicine, fintech, retail & e-commerce, on-demand services, manufacturing, logistics, education, media, real estate, government and technology companies — with particular depth in healthcare apps, enterprise mobility and AI-powered operations.',
   },
+  {
+    question: 'What is the Integrated Growth Engine?',
+    answer:
+      'It is our connected system for launch, testing, optimization, automation and scale. Instead of running disconnected campaigns, we track every experiment in one dashboard and fund only what proves it can drive qualified customers.',
+  },
+  {
+    question: 'Do you offer monthly growth retainers?',
+    answer:
+      'Yes. Steady State keeps a performing business healthy, Growth Engine runs continuous experiments, and Revenue OS gives you an embedded growth team across channels, CRM, automation and reporting. You can move between them as your needs change.',
+  },
 ]

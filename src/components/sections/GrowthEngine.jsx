@@ -1,0 +1,86 @@
+import Icon from '../ui/Icon'
+import { growthEngineChips, growthDashboard } from '../../data/growth'
+
+function GrowthDashboard() {
+  const xPositions = [77.7, 150.3, 223, 295.7, 368.3, 439.6]
+
+  return (
+    <div className="growth-dashboard reveal d2">
+      <span className="growth-dashboard__glow" />
+      <span className="growth-dashboard__ring growth-dashboard__ring--one" />
+      <span className="growth-dashboard__ring growth-dashboard__ring--two" />
+
+      <div className="growth-dashboard__card">
+        <div className="growth-dashboard__head">
+          <div className="growth-dashboard__brand">
+            <span className="growth-dashboard__spark"><Icon name="zap" size={13} strokeWidth={2.4} /></span>
+            <span className="growth-dashboard__wordmark">SPINUP</span>
+            <strong>{growthDashboard.title}</strong>
+          </div>
+          <span className="growth-dashboard__status">{growthDashboard.status}</span>
+        </div>
+
+        <div className="growth-dashboard__metrics">
+          {growthDashboard.metrics.map((metric) => (
+            <div className={`growth-dashboard__metric growth-dashboard__metric--${metric.tone}`} key={metric.label}>
+              <span className="growth-dashboard__metric-icon"><Icon name={metric.icon} size={18} /></span>
+              <strong>{metric.value}</strong>
+              <small>{metric.label}</small>
+            </div>
+          ))}
+        </div>
+
+        <div className="growth-dashboard__chart">
+          <svg viewBox="0 0 446 112" preserveAspectRatio="none" role="img" aria-label="Growth trend from February to July">
+            <defs>
+              <linearGradient id="growth-area-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.34" />
+                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              className="growth-dashboard__area"
+              d={`${growthDashboard.chartPath} L441,77 L5,77 Z`}
+              fill="url(#growth-area-gradient)"
+            />
+            <path className="growth-dashboard__line" d={growthDashboard.chartPath} fill="none" />
+            {growthDashboard.months.map((month, index) => (
+              <text className="growth-dashboard__month" x={xPositions[index]} y="103" textAnchor="middle" key={month}>
+                {month}
+              </text>
+            ))}
+          </svg>
+        </div>
+
+        <div className="growth-dashboard__bars">
+          {growthDashboard.bars.map((width, index) => (
+            <span className="growth-dashboard__bar" key={width}>
+              <i style={{ width: `${width}%`, animationDelay: `${index * 0.2}s` }} />
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default function GrowthEngine() {
+  return (
+    <section className="section growth-engine" id="growth-engine">
+      <div className="container">
+        <div className="growth-engine__grid">
+          <div className="growth-engine__copy reveal d1">
+            <h2>We Build and Optimize Your <span className="gradient-text">Integrated Growth Engine</span></h2>
+            <p>
+              We don't just set things up — we launch your marketing, test what works, refine it with real data, and scale what drives revenue. Everything integrated.
+            </p>
+            <div className="growth-engine__chips">
+              {growthEngineChips.map((chip) => <span key={chip}>{chip}</span>)}
+            </div>
+          </div>
+          <GrowthDashboard />
+        </div>
+      </div>
+    </section>
+  )
+}

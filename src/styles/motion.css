@@ -1,0 +1,251 @@
+/* ---------- Layout safety for ambient visuals ---------- */
+html,
+body { overflow-x: clip; }
+.section { overflow: clip; }
+
+/* ---------- Visible scroll progress ---------- */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto; height: 3px; z-index: 9999;
+  background: rgba(var(--accent-rgb), .12); pointer-events: none;
+}
+.scroll-progress span {
+  display: block; height: 100%; transform: scaleX(0); transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+  background-size: 200% 100%; box-shadow: 0 0 14px rgba(var(--accent-rgb), .75);
+  animation: lineFlow 4s linear infinite; transition: transform .12s linear;
+}
+
+/* ---------- Premium heading underline ---------- */
+.section-heading { position: relative; }
+.section-heading::after {
+  content: ''; position: absolute; bottom: -14px; left: 50%; margin-left: -36px;
+  width: 72px; height: 3px; border-radius: 99px; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+  background-size: 200% 100%; box-shadow: 0 0 14px rgba(var(--accent-rgb), .55);
+}
+.section-heading--left::after { left: 0; margin-left: 0; transform: scaleX(0); }
+.section-heading.visible::after {
+  transform: scaleX(1);
+  animation: underlineGrow .8s cubic-bezier(.22, 1, .36, 1) .2s both, lineFlow 6s linear infinite 1s;
+}
+.section-heading--left.visible::after {
+  transform: scaleX(1);
+  animation: underlineGrow .8s cubic-bezier(.22, 1, .36, 1) .2s both, lineFlow 6s linear infinite 1s;
+}
+
+/* ---------- Strong scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(38px) scale(.96);
+  filter: blur(6px);
+  transition:
+    opacity .8s cubic-bezier(.22, 1, .36, 1),
+    transform .8s cubic-bezier(.22, 1, .36, 1),
+    filter .8s cubic-bezier(.22, 1, .36, 1);
+}
+.reveal.visible { opacity: 1; transform: none; filter: none; }
+.reveal.d1 { transition-delay: .09s; }
+.reveal.d2 { transition-delay: .18s; }
+.reveal.d3 { transition-delay: .27s; }
+.reveal.d4 { transition-delay: .36s; }
+.reveal.d5 { transition-delay: .45s; }
+
+/* Every section gets an entrance, even if it has no .reveal children. */
+.section.in-view > .container,
+.final-cta.in-view > .container {
+  animation: containerIn .8s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* ---------- Ambient motion on every section ---------- */
+.section:not(.hero):not(.final-cta)::before {
+  content: ''; position: absolute; z-index: 0; pointer-events: none;
+  width: 280px; height: 280px; top: -150px; right: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), .15), transparent 68%);
+  filter: blur(18px); animation: ambientDrift 13s ease-in-out infinite alternate;
+}
+.section:not(.hero):not(.final-cta)::after {
+  content: ''; position: absolute; z-index: 0; pointer-events: none;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), .6), rgba(var(--gold-rgb), .75), transparent);
+  background-size: 220% 100%; animation: lineFlow 8s linear infinite;
+}
+.section > .container { position: relative; z-index: 1; }
+
+/* ---------- Heading entrances ---------- */
+.section-heading.visible h2,
+.final-cta.in-view h2 { animation: headingRise .8s cubic-bezier(.22, 1, .36, 1) both; }
+.section-heading.visible > p,
+.final-cta.in-view p { animation: headingRise .8s cubic-bezier(.22, 1, .36, 1) .12s both; }
+.section-heading.visible .section-tag { animation: tagPop .6s cubic-bezier(.22, 1, .36, 1) .06s both; }
+.final-cta.in-view .final-cta__actions { animation: heroIn .8s cubic-bezier(.22, 1, .36, 1) .22s both; }
+
+/* ---------- Cards lift and settle as each section arrives ---------- */
+.section.in-view :is(
+  .trust-bar__item, .stats-bar__item, .feature-card, .process-card,
+  .engagement-card, .why-us__card, .service-card, .case-card,
+  .growth-guess__card, .growth-engine__card,
+  .growth-plan, .growth-addon, .growth-retainer, .growth-how__card,
+  .testimonial__card, .case-detail__result, .case-detail__story-block,
+  .case-detail__step, .case-detail__browser, .case-detail__chart
+) { animation: cardRise .7s cubic-bezier(.22, 1, .36, 1) both; }
+.section.in-view :is(.feature-card, .process-card, .engagement-card, .case-card,
+  .growth-guess__card, .growth-plan, .growth-how__card):hover {
+  transform: translateY(-7px);
+  border-color: rgba(var(--accent-rgb), .45);
+  box-shadow: 0 20px 55px rgba(var(--accent-rgb), .16);
+}
+
+/* ---------- Icons pop in, then breathe ---------- */
+.section.in-view :is(
+  .trust-bar__icon, .growth-guess__icon, .growth-engine__step-icon,
+  .growth-plan__icon, .growth-addon__icon, .growth-retainer__icon,
+  .services-panel__icon, .why-us__icon, .process-card__icon,
+  .engagement-card__icon, .feature-card__icon,
+  .case-detail__result-icon, .case-detail__step-icon
+),
+.reveal.visible :is(
+  .trust-bar__icon, .growth-guess__icon, .growth-engine__step-icon,
+  .growth-plan__icon, .growth-addon__icon, .growth-retainer__icon,
+  .services-panel__icon, .why-us__icon, .process-card__icon,
+  .engagement-card__icon, .feature-card__icon
+) {
+  animation:
+    iconPop .65s cubic-bezier(.22, 1, .36, 1) both,
+    iconGlow 3.4s ease-in-out .8s infinite;
+}
+
+/* ---------- Stats, badges, avatars and active filters ---------- */
+.stats-bar__item.visible strong {
+  animation: statPop .75s cubic-bezier(.22, 1, .36, 1) both, gradientShift 9s ease-in-out infinite alternate;
+}
+.growth-how__badge,
+.hero-tech__node-icon { animation: badgePulse 3.6s ease-in-out infinite; }
+.section.in-view .growth-how__line {
+  transform-origin: left center;
+  animation: lineDraw 1.1s cubic-bezier(.22, 1, .36, 1) both;
+}
+.testimonial__avatar { animation: avatarFloat 5s ease-in-out infinite; }
+.testimonial__avatar--gold { animation-delay: .8s; }
+.testimonial__avatar--dark { animation-delay: 1.6s; }
+.category-tab.is-active,
+.case-filter.is-active { animation: tabPulse 2.8s ease-in-out infinite; }
+.growth-plan.is-featured { animation: featuredGlow 4.5s ease-in-out infinite; }
+.growth-retainer.is-featured { animation: featuredGlow 5.2s ease-in-out .6s infinite; }
+.service-card.is-expanded .service-card__check { animation: checkPop .45s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* ---------- Case study image shine ---------- */
+.case-card__media::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .22) 50%, transparent 70%);
+  transform: translateX(-120%); animation: shineSweep 7s ease-in-out infinite;
+}
+.case-card:nth-child(2n) .case-card__media::after { animation-delay: 2.2s; }
+.case-card:nth-child(3n) .case-card__media::after { animation-delay: 4s; }
+/* Case-study laptop images stay fixed — no crop, no zoom. */
+.case-detail__chip { animation: chipFloat 5s ease-in-out infinite; }
+.case-detail__chip:nth-child(even) { animation-delay: 1.2s; }
+
+/* ---------- FAQ rows cascade ---------- */
+.faq__list.visible .faq__item { animation: rowIn .55s cubic-bezier(.22, 1, .36, 1) both; }
+.faq__list.visible .faq__item:nth-child(1) { animation-delay: .02s; }
+.faq__list.visible .faq__item:nth-child(2) { animation-delay: .08s; }
+.faq__list.visible .faq__item:nth-child(3) { animation-delay: .14s; }
+.faq__list.visible .faq__item:nth-child(4) { animation-delay: .2s; }
+.faq__list.visible .faq__item:nth-child(5) { animation-delay: .26s; }
+.faq__list.visible .faq__item:nth-child(6) { animation-delay: .32s; }
+.faq__list.visible .faq__item:nth-child(7) { animation-delay: .38s; }
+.faq__list.visible .faq__item:nth-child(8) { animation-delay: .44s; }
+.faq__list.visible .faq__item:nth-child(n+9) { animation-delay: .5s; }
+.faq__item:hover { border-color: rgba(var(--accent-rgb), .42); }
+
+/* ---------- Keyframes ---------- */
+@keyframes containerIn {
+  from { opacity: .25; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ambientDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: .55; }
+  to { transform: translate3d(-28px, 26px, 0) scale(1.2); opacity: 1; }
+}
+@keyframes lineFlow {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+@keyframes lineDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes underlineGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes headingRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tagPop {
+  from { opacity: 0; transform: translateY(10px) scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes iconPop {
+  from { opacity: 0; transform: scale(.6) rotate(-10deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes iconGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+  50% { box-shadow: 0 0 0 7px rgba(var(--accent-rgb), .09); }
+}
+@keyframes statPop {
+  from { opacity: 0; transform: translateY(14px) scale(.85); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes checkPop {
+  50% { transform: scale(1.25) rotate(8deg); }
+}
+@keyframes rowIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shineSweep {
+  0%, 55% { transform: translateX(-120%); }
+  80%, 100% { transform: translateX(120%); }
+}
+@keyframes avatarFloat {
+  50% { transform: translateY(-5px) rotate(-4deg); }
+}
+@keyframes badgePulse {
+  50% { box-shadow: 0 0 0 8px rgba(var(--accent-rgb), .1); }
+}
+@keyframes featuredGlow {
+  50% { box-shadow: 0 26px 70px rgba(var(--brand-red-rgb), .26); }
+}
+@keyframes tabPulse {
+  50% { box-shadow: 0 10px 30px rgba(var(--brand-red-rgb), .42); }
+}
+@keyframes chipFloat {
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html:not(.motion-on) .reveal {
+    opacity: 1 !important; transform: none !important; filter: none !important;
+  }
+  html:not(.motion-on) .case-detail__chart-line,
+  html:not(.motion-on) .case-detail__chart-guide { stroke-dashoffset: 0 !important; }
+  html:not(.motion-on) .case-detail__chart-area,
+  html:not(.motion-on) .case-detail__chart-dot { opacity: 1 !important; }
+  html:not(.motion-on) .case-detail__chart-pulse { opacity: .18 !important; }
+  html:not(.motion-on) .case-detail__chart-bars rect { transform: none !important; opacity: 1 !important; }
+  html:not(.motion-on) .case-detail__browser-laptop { transform: none !important; }
+  html:not(.motion-on) .case-detail__browser-window {
+    transition: none !important; background-position: center top !important;
+  }
+}

@@ -6,11 +6,16 @@
 
 export const caseStudyPhone = '+91 8200691281'
 
+// Shared laptop frame from the original case studies. The website screenshot is layered inside it.
+export const caseStudyLaptopFrame = '/assets/case-laptop-frame.png'
+
 const dataNote = 'All figures shown are taken directly from Google Search Console, Google Analytics and Google AI reports.'
 
 export const caseStudies = [
   {
     slug: 'little-lebanon-seo',
+    image: '/assets/case-little-lebanon.png',
+    screenImage: '/assets/case-little-lebanon-screen.jpg',
     title: 'Little Lebanon — 240% More Organic Traffic',
     client: 'Little Lebanon',
     location: 'Osborne Park, Perth',
@@ -102,6 +107,8 @@ export const caseStudies = [
   },
   {
     slug: 'matteos-gourmet-pizza-seo',
+    image: '/assets/case-matteos-pizza.png',
+    screenImage: '/assets/case-matteos-pizza-screen.jpg',
     title: "Matteo's Gourmet Pizza — 5x Search Impressions",
     client: "Matteo's Gourmet Pizza",
     location: 'High Wycombe, Perth',
@@ -188,6 +195,8 @@ export const caseStudies = [
   },
   {
     slug: 'smoky-charcoal-chicken-seo',
+    image: '/assets/case-smoky-chicken.png',
+    screenImage: '/assets/case-smoky-chicken-screen.jpg',
     title: 'Smoky Charcoal Chicken — 2x Key Events',
     client: 'Smoky Charcoal Chicken',
     location: 'Mirrabooka, Perth',
@@ -274,6 +283,8 @@ export const caseStudies = [
   },
   {
     slug: 'pizza-box-banksia-grove-seo',
+    image: '/assets/case-pizza-box.png',
+    screenImage: '/assets/case-pizza-box-screen.jpg',
     title: 'Pizza Box Banksia Grove — Position 9 to 7.3',
     client: 'Pizza Box Banksia Grove',
     location: 'Banksia Grove, Perth',
@@ -354,6 +365,8 @@ export const caseStudies = [
   },
   {
     slug: 'good-vibes-pizza-seo',
+    image: '/assets/case-good-vibes.png',
+    screenImage: '/assets/case-good-vibes-screen.jpg',
     title: 'Good Vibes Pizza — 34 Ranking Keywords',
     client: 'Good Vibes Pizza',
     location: 'Southern River, Perth',
@@ -433,6 +446,8 @@ export const caseStudies = [
   },
   {
     slug: 'greenwood-pizza-seo',
+    image: '/assets/case-greenwood-pizza.png',
+    screenImage: '/assets/case-greenwood-pizza-screen.jpg',
     title: 'Greenwood Pizza — 350 Keywords, +51% Traffic',
     client: 'Greenwood Pizza',
     location: 'Greenwood, Perth',
