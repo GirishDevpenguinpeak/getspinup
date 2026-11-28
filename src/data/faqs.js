@@ -7,7 +7,7 @@ export const faqs = [
   {
     question: 'Where are you based and do you work with global clients?',
     answer:
-      'We are headquartered in Rajkot, Gujarat, India and work with clients across India, the US, UK, Canada, Australia, the UAE, Singapore and 15+ other countries. All collaboration happens online with overlap built into your timezone.',
+      'We work with clients across New York, London, Brazil and other global markets. All collaboration happens online with overlap built into your timezone.',
   },
   {
     question: 'How long does a technology project take?',

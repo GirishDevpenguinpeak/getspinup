@@ -8,9 +8,9 @@ export const site = {
   title: 'SpinUp — End-to-End Technology Services',
   description:
     'We engineer mobile apps, web platforms, AI solutions, cloud infrastructure, Shopify stores, ERP/CRM systems, IoT and blockchain products for startups, SMBs and enterprises worldwide.',
-  location: 'Rajkot, Gujarat, India · Serving 15+ countries',
+  location: 'New York, London, Brazil · Serving 15+ countries',
   email: 'hello@spinup.example',
-  phone: '+91 00000 00000',
+  phone: '+1(917) 399-8357',
   bookingUrl: '/contact', // replace with your Calendly / booking link (full URL also works)
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },

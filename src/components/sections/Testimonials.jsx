@@ -92,8 +92,20 @@ export default function Testimonials() {
                   <div className="testimonial__card">
                     <Icon name="sparkles" size={22} className="testimonial__mark" />
                     <blockquote>“{item.quote}”</blockquote>
-                    <figcaption>
-                      <span className={`testimonial__avatar testimonial__avatar--${item.tone}`}>{item.initials}</span>
+                    <div className="testimonial__rating" aria-label={`Rated ${item.rating} out of 5`}>
+                      <div className="testimonial__stars" aria-hidden="true">
+                        {Array.from({ length: 5 }, (_, starIndex) => (
+                          <Icon
+                            key={starIndex}
+                            name="star"
+                            size={16}
+                            className={`testimonial__star ${starIndex < Math.round(item.rating) ? 'is-filled' : ''}`}
+                          />
+                        ))}
+                      </div>
+                      <span className="testimonial__rating-value">{item.rating.toFixed(1)}</span>
+                    </div>
+                    <figcaption>                      <span className={`testimonial__avatar testimonial__avatar--${item.tone}`}>{item.initials}</span>
                       <span className="testimonial__person">
                         <strong>{item.name}</strong>
                         <small>{item.role} · {item.company}</small>

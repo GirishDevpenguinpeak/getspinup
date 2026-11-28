@@ -44,6 +44,6 @@ export const whyUs = [
   {
     icon: 'globe',
     title: 'Global delivery, local care',
-    description: 'Based in Rajkot, India and delivering to clients in 15+ countries across four continents.',
+    description: 'Working with clients across New York, London, Brazil and other global markets.',
   },
 ]

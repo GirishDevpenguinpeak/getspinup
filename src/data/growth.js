@@ -201,6 +201,7 @@ export const testimonials = [
     company: 'Little Lebanon',
     initials: 'LL',
     tone: 'red',
+    rating: 5,
   },
   {
     quote: 'The first team that explained what they were doing in plain English. We could see every experiment and decide what to scale together.',
@@ -209,6 +210,7 @@ export const testimonials = [
     company: 'Matteo’s Gourmet Pizza',
     initials: 'MP',
     tone: 'gold',
+    rating: 5,
   },
   {
     quote: 'Our website finally works as hard as our kitchen. More visitors are taking the next step instead of leaving empty-handed.',
@@ -217,6 +219,7 @@ export const testimonials = [
     company: 'Smoky Charcoal Chicken',
     initials: 'SC',
     tone: 'dark',
+    rating: 4.8,
   },
   {
     quote: 'We went from barely showing up to being mentioned by Google’s AI answers. That shift changed how new customers find us.',
@@ -225,5 +228,6 @@ export const testimonials = [
     company: 'Greenwood Pizza',
     initials: 'GP',
     tone: 'red',
+    rating: 4.9,
   },
 ]

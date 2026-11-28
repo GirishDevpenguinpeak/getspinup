@@ -16,15 +16,20 @@ export default function GrowthAddons() {
               className={`growth-addon reveal d${(index % 4) + 1} ${addon.wide ? 'growth-addon--wide' : ''}`}
               key={addon.title}
             >
-              <span className="growth-addon__icon"><Icon name={addon.icon} size={18} /></span>
+              <div className="growth-addon__head">
+                <span className="growth-addon__icon"><Icon name={addon.icon} size={20} /></span>
+                <span className="growth-addon__index">0{index + 1}</span>
+              </div>
               <div className="growth-addon__copy">
                 <h3>{addon.title}</h3>
                 <p>{addon.text}</p>
-                <strong>{addon.price}</strong>
               </div>
-              <button type="button" className="growth-addon__plus" aria-label={`Explore ${addon.title}`}>
-                <Icon name="plus" size={16} />
-              </button>
+              <div className="growth-addon__foot">
+                <strong className="growth-addon__price">{addon.price}</strong>
+                <button type="button" className="growth-addon__plus" aria-label={`Explore ${addon.title}`}>
+                  <Icon name="plus" size={16} />
+                </button>
+              </div>
             </article>
           ))}
         </div>
