@@ -124,7 +124,7 @@ export const growthAddons = [
     icon: 'handshake',
     title: 'Entrepreneur Ready Accelerator Partnership',
     text: 'SpinUp is the official technical delivery partner of the Entrepreneur Ready Business Accelerator. We build the systems, tools, and digital infrastructure developed during your coaching sessions — turning your strategy into a fully operational business system. Your coach defines the roadmap; we deliver the technology.',
-    price: 'Custom',
+    price: '',
     wide: true,
   },
   {

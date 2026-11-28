@@ -18,14 +18,13 @@ export default function GrowthAddons() {
             >
               <div className="growth-addon__head">
                 <span className="growth-addon__icon"><Icon name={addon.icon} size={20} /></span>
-                <span className="growth-addon__index">0{index + 1}</span>
               </div>
               <div className="growth-addon__copy">
                 <h3>{addon.title}</h3>
                 <p>{addon.text}</p>
               </div>
               <div className="growth-addon__foot">
-                <strong className="growth-addon__price">{addon.price}</strong>
+                {addon.price ? <strong className="growth-addon__price">{addon.price}</strong> : null}
                 <button type="button" className="growth-addon__plus" aria-label={`Explore ${addon.title}`}>
                   <Icon name="plus" size={16} />
                 </button>
