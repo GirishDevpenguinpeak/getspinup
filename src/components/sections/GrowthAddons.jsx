@@ -44,7 +44,7 @@ export default function GrowthAddons() {
                 key={addon.title}
               >
                 <div className="growth-addon__head">
-                  <span className="growth-addon__icon"><Icon name={addon.icon} size={20} /></span>
+                  <span className="growth-addon__icon"><Icon name={addon.icon} size={28} /></span>
                 </div>
                 <div className="growth-addon__copy">
                   <h3>{addon.title}</h3>

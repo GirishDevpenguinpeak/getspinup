@@ -102,7 +102,7 @@ export default function Hero() {
           </p>
           <div className="hero__service-tags" aria-label="Services at a glance">
             {serviceTags.map((tag) => (
-              <span key={tag.label}><Icon name={tag.icon} size={13} /> {tag.label}</span>
+              <span key={tag.label}><Icon name={tag.icon} size={16} /> {tag.label}</span>
             ))}
           </div>
           <div className="hero__actions">
