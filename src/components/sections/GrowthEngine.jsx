@@ -13,7 +13,7 @@ function GrowthDashboard() {
       <div className="growth-dashboard__card">
         <div className="growth-dashboard__head">
           <div className="growth-dashboard__brand">
-            <span className="growth-dashboard__spark"><Icon name="zap" size={13} strokeWidth={2.4} /></span>
+            <span className="growth-dashboard__spark"><Icon name="zap" size={16} strokeWidth={2.4} /></span>
             <span className="growth-dashboard__wordmark">SPINUP</span>
             <strong>{growthDashboard.title}</strong>
           </div>
@@ -23,7 +23,7 @@ function GrowthDashboard() {
         <div className="growth-dashboard__metrics">
           {growthDashboard.metrics.map((metric) => (
             <div className={`growth-dashboard__metric growth-dashboard__metric--${metric.tone}`} key={metric.label}>
-              <span className="growth-dashboard__metric-icon"><Icon name={metric.icon} size={18} /></span>
+              <span className="growth-dashboard__metric-icon"><Icon name={metric.icon} size={23} /></span>
               <strong>{metric.value}</strong>
               <small>{metric.label}</small>
             </div>

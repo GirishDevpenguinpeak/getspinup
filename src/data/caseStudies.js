@@ -98,7 +98,7 @@ export const caseStudies = [
     cta: {
       title: 'Ready to Fill Your Own Tables?',
       text: 'Great food deserves to be found. If you want more of the right people discovering your business on Google and in AI answers, let’s talk.',
-      label: 'Book a free SEO consultation',
+      label: 'Schedule Consultation',
     },
     metaTitle: 'Little Lebanon Case Study: 240% More Organic Traffic',
     metaDescription:
@@ -186,7 +186,7 @@ export const caseStudies = [
     cta: {
       title: 'Your Turn to Be the First Name They Find',
       text: `Matteo's did not change its pizza — it changed how easily hungry locals could find it. If your business needs the same visibility, we can help.`,
-      label: 'Start with a free SEO consultation',
+      label: 'Schedule Consultation',
     },
     metaTitle: "Spin Up Case Study for Matteo's Gourmet Pizza",
     metaDescription:
@@ -274,7 +274,7 @@ export const caseStudies = [
     cta: {
       title: 'Want Your Website to Bring in Orders, Not Just Visitors?',
       text: 'Smoky Charcoal Chicken did not need a new menu — it needed a website that guided hungry people to order. If traffic is not converting for you, let’s talk.',
-      label: 'Get a free SEO consultation',
+      label: 'Schedule Consultation',
     },
     metaTitle: 'Smoky Charcoal Chicken Case Study: 2x Key Events | Spin Up',
     metaDescription:
@@ -356,7 +356,7 @@ export const caseStudies = [
     cta: {
       title: "Let's Put Your Business at the Top of the Menu",
       text: 'Pizza Box did not need a new recipe — it needed more visibility. If you want your business found in Google and AI answers, we would love to help.',
-      label: 'Get your free SEO review',
+      label: 'Schedule Consultation',
     },
     metaTitle: 'Pizza Box Banksia Grove: Position 9 to 7.3 | Spin Up',
     metaDescription:
@@ -437,7 +437,7 @@ export const caseStudies = [
     cta: {
       title: 'Ready to Bring Good Vibes to Your Own Restaurant?',
       text: 'From a blank slate, Good Vibes is already showing up where hungry locals search. Launching a restaurant or local business? Let’s map out your first 90 days.',
-      label: 'Book a free SEO strategy call',
+      label: 'Schedule Consultation',
     },
     metaTitle: 'Good Vibes Pizza SEO Case Study | Spin Up',
     metaDescription:
@@ -525,7 +525,7 @@ export const caseStudies = [
     cta: {
       title: 'Your Business Might Already Deserve a Better Spot',
       text: 'Greenwood Pizza had the reputation and the menu. It needed search visibility to match. If Google and AI barely mention your business, let’s change that.',
-      label: 'Request a free search & AI visibility check',
+      label: 'Schedule Consultation',
     },
     metaTitle: 'Greenwood Pizza Case Study: 350 Keywords, 51% More Traffic',
     metaDescription:

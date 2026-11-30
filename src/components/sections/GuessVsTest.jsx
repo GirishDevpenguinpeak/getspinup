@@ -14,7 +14,7 @@ export default function GuessVsTest() {
         <div className="growth-guess__grid">
           {guessVsTest.map((item, index) => (
             <article className={`growth-guess__card reveal d${index + 1}`} key={item.title}>
-              <span className="growth-guess__icon"><Icon name={item.icon} size={22} /></span>
+              <span className="growth-guess__icon"><Icon name={item.icon} size={28} /></span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </article>

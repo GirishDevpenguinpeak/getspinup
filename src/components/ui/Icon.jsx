@@ -42,6 +42,7 @@ const paths = {
   'external-link': <><path d="M15 3h6v6M10 14 21 3" /><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" /></>,
   home: <><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z" /><path d="M9 22v-8h6v8" /></>,
   zap: <path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z" />,
+  spiral: <path d="M12 12c0-1.1.9-2 2-2s2 .9 2 2c0 2.2-1.8 4-4 4-3.3 0-6-2.7-6-6 0-4.4 3.6-8 8-8 5.5 0 9.5 4.4 9.5 9.9" />,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
   moon: <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />,
   filter: <path d="M3 4h18l-7 8v7l-4 2v-9L3 4Z" />,
@@ -55,6 +56,7 @@ const paths = {
   'chart-column': <><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9M13 17V5M8 17v-3" /></>,
   'circle-check-big': <><path d="M21.8 10A10 10 0 1 1 17 3.3" /><path d="m9 11 3 3L22 4" /></>,
   'mouse-pointer': <path d="M5 3l13.5 7.6-6.1 1.5-3.2 6.4L5 3Z" fill="currentColor" stroke="none" />,
+  'input-pointer': <><rect x="3" y="4" width="15" height="12" rx="3" /><path d="M7 10h6" /><path d="m13 13 7 4-3.3.8-1.6 3.2-2.1-8Z" fill="currentColor" stroke="none" /></>,
   mouse: <><rect x="7" y="2" width="10" height="20" rx="5" /><path d="M12 6v4" /></>,
 }
 

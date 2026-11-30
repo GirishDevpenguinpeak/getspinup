@@ -9,7 +9,7 @@ export default function FinalCTA() {
         <h2>Have An Idea?<br /><span className="gradient-text">Let’s Make It Real.</span></h2>
         <p>Tell us what you’re building. We’ll listen, ask the right questions and send you an honest estimate within 24 hours.</p>
         <div className="final-cta__actions">
-          <Button to={site.bookingUrl} icon="arrow-right">Book Free Consultation</Button>
+          <Button to={site.bookingUrl} icon="arrow-right">Schedule Consultation</Button>
           <Button to="/case-studies" variant="ghost" icon="arrow-up-right">See Our Work</Button>
         </div>
       </div>

@@ -22,8 +22,8 @@ const serviceTags = [
   { icon: 'cloud', label: 'Cloud' },
   { icon: 'shopping-bag', label: 'Commerce' },
   { icon: 'database', label: 'ERP / CRM' },
-  { icon: 'cloud', label: 'Zoho' },
-  { icon: 'database', label: 'Odoo' },
+  { icon: 'workflow', label: 'Zoho' },
+  { icon: 'layers', label: 'Odoo' },
   { icon: 'zap', label: 'GHL' },
 ]
 
@@ -90,7 +90,7 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="container hero__grid">
         <div className="hero__content">
-          <span className="hero__eyebrow"><Icon name="cpu" size={14} /> End-to-End Technology Services</span>
+          <span className="hero__eyebrow"><Icon name="cpu" size={14} /> Your Entire Tech &amp; Marketing Partner</span>
           <h1>
             Your Entire<br />
             <span className="gradient-text">Technology Stack.</span><br />

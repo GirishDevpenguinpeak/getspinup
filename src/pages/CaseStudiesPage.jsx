@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/ui/PageHero'
+import StatsBar from '../components/sections/StatsBar'
 import Icon from '../components/ui/Icon'
 import Button from '../components/ui/Button'
 import { caseStudies, caseStudyCategories } from '../data/caseStudies'
@@ -35,6 +36,8 @@ export default function CaseStudiesPage() {
         subtitle={`Real searches, real constraints, measurable outcomes. Browse ${caseStudies.length} SEO case studies across local search, AI visibility, content and conversion.`}
         visual={heroVisuals.caseStudies}
       />
+
+      <StatsBar />
 
       <section className="section case-page">
         <div className="container">

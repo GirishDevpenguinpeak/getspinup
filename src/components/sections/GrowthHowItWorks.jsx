@@ -14,7 +14,7 @@ export default function GrowthHowItWorks() {
           <span className="growth-how__line" />
           {growthHowItWorks.map((step, index) => (
             <article className={`growth-how__card reveal d${index + 1}`} key={step.number}>
-              <span className="growth-how__badge"><Icon name={step.icon} size={22} /></span>
+              <span className="growth-how__badge"><Icon name={step.icon} size={30} /></span>
               <span className="growth-how__step">STEP {step.number}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>

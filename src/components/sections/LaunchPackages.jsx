@@ -8,7 +8,7 @@ export default function LaunchPackages() {
     <section className="section growth-packages" id="launch-packages">
       <div className="container">
         <SectionHeading
-          title="Launch Packages"
+          title="Spin Up Modules"
           subtitle="Choose your starting point. We launch, test, and optimize from there."
         />
         <div className="growth-packages__grid">

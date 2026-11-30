@@ -23,7 +23,7 @@ export const footerLinkGroups = [
     links: [
       { label: 'FAQ', to: '/faq' },
       { label: 'Contact', to: '/contact' },
-      { label: 'Book a Consultation', to: '/contact' },
+      { label: 'Schedule Consultation', to: '/contact' },
     ],
   },
 ]

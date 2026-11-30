@@ -2,7 +2,7 @@
 
 export const guessVsTest = [
   {
-    icon: 'globe',
+    icon: 'input-pointer',
     title: "Website Doesn't Convert",
     text: 'Traffic comes in, but nothing turns into leads or revenue.',
   },
@@ -41,22 +41,22 @@ export const growthDashboard = {
 export const growthHowItWorks = [
   {
     number: '01',
-    icon: 'zap',
+    icon: 'spiral',
     title: 'Launch',
-    text: 'We deploy your website, CRM, email, social, and analytics — fully connected and ready to capture leads from day one.',
+    text: 'We Spin Up a tailored launch technology module for your business - integrating website, CRM, Email, Social and Analytics - any technology service - that suits efficient and effective customer acquisition - based on our initial investigation.',
     logos: ['WordPress', 'HubSpot', 'Mailchimp', 'Hootsuite', 'Tawk.to'],
   },
   {
     number: '02',
     icon: 'trending-up',
-    title: 'Test & Refine',
+    title: 'Test & Optimize',
     text: 'We run campaigns, track results, and use real customer data to refine your messaging and optimize what converts.',
     logos: ['Google Analytics', 'Zapier', 'ActiveCampaign', 'Semrush'],
   },
   {
     number: '03',
     icon: 'rocket',
-    title: 'Scale',
+    title: 'Informed Scale',
     text: 'We double down on what works — scaling campaigns, automating workflows, and expanding channels to drive repeatable revenue.',
     logos: ['Google Ads', 'Meta', 'Stripe', 'Salesforce'],
   },
@@ -89,6 +89,9 @@ export const launchPackages = [
     price: '€€ – €€€',
     features: [
       'Everything in SpinUp OS',
+      'Website / Shopify setup',
+      'CRM (lead tracking)',
+      'Social media publishing system',
       '2x Custom email funnels',
       '2x Launch campaign templates',
       '2x Social platform campaign funnels',
@@ -107,6 +110,9 @@ export const launchPackages = [
     price: '€€€ – €€€€',
     features: [
       'Everything in Optimize OS',
+      'Website / Shopify setup',
+      'CRM (lead tracking)',
+      'Social media publishing system',
       '2x Advanced automation workflows',
       '2x Custom CRM pipelines',
       '2x Multi-channel campaigns',
@@ -124,6 +130,10 @@ export const growthAddons = [
     icon: 'handshake',
     title: 'Entrepreneur Ready Accelerator Partnership',
     text: 'SpinUp is the official technical delivery partner of the Entrepreneur Ready Business Accelerator. We build the systems, tools, and digital infrastructure developed during your coaching sessions — turning your strategy into a fully operational business system. Your coach defines the roadmap; we deliver the technology.',
+    highlight: {
+      phrase: 'Entrepreneur Ready Business Accelerator.',
+      href: 'https://getspinup.biz/',
+    },
     price: '',
     wide: true,
   },
