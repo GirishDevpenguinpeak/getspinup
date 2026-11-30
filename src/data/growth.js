@@ -3,21 +3,25 @@
 export const guessVsTest = [
   {
     icon: 'input-pointer',
+    badge: 'Not Converting',
     title: "Website Doesn't Convert",
     text: 'Traffic comes in, but nothing turns into leads or revenue.',
   },
   {
     icon: 'users',
+    badge: 'Not Tracked',
     title: "Leads Aren't Tracked",
     text: 'Potential customers disappear without follow-up or data.',
   },
   {
     icon: 'megaphone',
+    badge: 'Not Measured',
     title: 'Marketing Is a Guessing Game',
     text: 'No testing, no data, no iteration — just random posts and hope.',
   },
   {
     icon: 'eye',
+    badge: 'Not Visible',
     title: 'No Performance Visibility',
     text: "You can't see what's working, so you can't improve it.",
   },

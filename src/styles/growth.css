@@ -12,10 +12,42 @@
   background: linear-gradient(90deg, transparent, var(--accent), var(--gold), transparent);
 }
 .growth-guess__card:hover { transform: translateY(-5px); border-color: rgba(var(--accent-rgb), .42); box-shadow: 0 18px 45px rgba(var(--accent-rgb), .12); }
+.growth-guess__visual {
+  position: relative; width: 68px; height: 68px; display: grid; place-items: center;
+  margin: 0 auto var(--space-5);
+}
+.growth-guess__visual::before {
+  content: ''; position: absolute; inset: -7px; border-radius: 22px;
+  border: 1px dashed rgba(var(--brand-red-rgb), .34);
+}
+.growth-guess__visual::after {
+  content: ''; position: absolute; left: 50%; top: 50%; z-index: 2;
+  width: 78px; height: 3px; border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--brand-red) 18%, var(--brand-red) 82%, transparent);
+  box-shadow: 0 0 12px rgba(var(--brand-red-rgb), .45);
+  transform: translate(-50%, -50%) rotate(-42deg);
+}
 .growth-guess__icon {
   width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px;
   background: rgba(var(--accent-rgb), .1); color: var(--accent-soft);
-  border: 1px solid rgba(var(--accent-rgb), .18); margin-bottom: var(--space-5);
+  border: 1px solid rgba(var(--accent-rgb), .18);
+}
+.growth-guess__alert {
+  position: absolute; right: -26px; bottom: -12px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 8px;
+  color: #ffffff;
+  background: linear-gradient(120deg, var(--brand-red), #f06565);
+  border: 1px solid rgba(255, 255, 255, .3);
+  box-shadow: 0 8px 18px rgba(var(--brand-red-rgb), .34), inset 0 1px 0 rgba(255, 255, 255, .25);
+  font-size: 9px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+  white-space: nowrap; transform: rotate(-7deg);
+}
+.motion-on .growth-guess__visual::before { animation: guessRingSpin 14s linear infinite; }
+.motion-on .growth-guess__alert { animation: guessAlertFloat 3.2s ease-in-out infinite; }
+@keyframes guessRingSpin { to { transform: rotate(360deg); } }
+@keyframes guessAlertFloat {
+  0%, 100% { transform: rotate(-7deg) translateY(0); }
+  50% { transform: rotate(-7deg) translateY(-3px); }
 }
 .growth-guess__card h3 { font-size: 16px; line-height: 1.35; margin-bottom: var(--space-2); }
 .growth-guess__card p { color: var(--muted); font-size: 13.5px; line-height: 1.65; }
@@ -425,7 +457,7 @@
   .enquire-toast { left: var(--space-4); right: var(--space-4); bottom: var(--space-4); }
   .testimonial { padding: 0; }
   .testimonial__card { padding: var(--space-5); }
-  .testimonial blockquote { min-height: 160px; font-size: 15px; }
+  .testimonial blockquote {font-size: 15px; }
   .testimonials__controls { gap: var(--space-3); }
   .testimonials__arrow { width: 40px; height: 40px; }
 }
@@ -435,7 +467,7 @@
   .growth-dashboard__ring { display: none; }
   .growth-addon, .growth-addon--wide { flex-wrap: nowrap; }
   .testimonial__card { padding: var(--space-4); }
-  .testimonial blockquote { min-height: 190px; }
+  /* .testimonial blockquote { min-height: 190px; } */
   .testimonial figcaption { align-items: flex-start; }
   .testimonials__counter { display: none; }
 }
