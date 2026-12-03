@@ -13,19 +13,17 @@ function validate(values) {
   const errors = {}
   if (!values.fullName.trim()) errors.fullName = 'Full name is required.'
   if (!values.email.trim()) errors.email = 'Email is required.'
-  else if (!/^\S+@\S+\.\S+$/.test(values.email)) errors.email = 'Enter a valid email address.'
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Enter a valid email address.'
   if (!values.service) errors.service = 'Please choose a service.'
   return errors
 }
 
-/**
- * Contact form state + validation. Submissions are stored locally as a demo;
- * replace `persist` with your API call when a backend is available.
- */
 export function useContactForm() {
   const [values, setValues] = useState(EMPTY_FORM)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -33,20 +31,30 @@ export function useContactForm() {
     setErrors((current) => ({ ...current, [name]: undefined }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
+    if (sending) return
+    setSubmitError('')
     const nextErrors = validate(values)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) return
 
+    setSending(true)
     try {
-      const leads = JSON.parse(localStorage.getItem('spinup_leads') ?? '[]')
-      leads.push({ ...values, submittedAt: new Date().toISOString() })
-      localStorage.setItem('spinup_leads', JSON.stringify(leads))
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      })
+      if (!response.ok || (await response.json()).ok !== true) {
+        throw new Error('Enquiry could not be sent')
+      }
+      setSubmitted(true)
     } catch {
-      // Storage may be disabled — the confirmation still makes sense in demo mode.
+      setSubmitError('We couldn’t send your message. Please try again or use the email link on this page.')
+    } finally {
+      setSending(false)
     }
-    setSubmitted(true)
   }
 
   const reset = () => {
@@ -55,5 +63,5 @@ export function useContactForm() {
     setSubmitted(false)
   }
 
-  return { values, errors, submitted, handleChange, handleSubmit, reset }
+  return { values, errors, submitted, sending, submitError, handleChange, handleSubmit, reset }
 }

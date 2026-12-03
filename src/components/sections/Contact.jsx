@@ -15,7 +15,7 @@ function Field({ label, name, required, error, children }) {
 }
 
 export default function Contact({ showHeading = true }) {
-  const { values, errors, submitted, handleChange, handleSubmit, reset } = useContactForm()
+  const { values, errors, submitted, sending, submitError, handleChange, handleSubmit, reset } = useContactForm()
 
   return (
     <section className="section contact" id="contact">
@@ -47,11 +47,11 @@ export default function Contact({ showHeading = true }) {
             <div className="form-success" role="status">
               <span className="form-success__icon"><Icon name="check-circle" size={30} /></span>
               <h3>Message received!</h3>
-              <p>Thanks {values.fullName.split(' ')[0]} — we’ve saved your details and will be in touch within 24 hours.</p>
+              <p>Thanks {values.fullName.trim().split(/\s+/)[0]} — we’ll be in touch within 24 hours.</p>
               <Button variant="ghost" onClick={reset}>Send another message</Button>
             </div>
           ) : (
-            <form className="contact__form" onSubmit={handleSubmit} noValidate>
+            <form className="contact__form" onSubmit={handleSubmit} aria-busy={sending} noValidate>
               <div className="form-row">
                 <Field label="Full name" name="fullName" required error={errors.fullName}>
                   <input id="fullName" name="fullName" value={values.fullName} onChange={handleChange} placeholder="Jane Doe" />
@@ -77,10 +77,10 @@ export default function Contact({ showHeading = true }) {
               <Field label="Tell us about your project" name="message">
                 <textarea id="message" name="message" value={values.message} onChange={handleChange} placeholder="What are you building, and what does success look like?" />
               </Field>
-              <Button type="submit" icon="send" className="btn--block">Send Message</Button>
-              <p className="contact__disclaimer">
-                Demo form — submissions are saved in this browser only. Connect an API or form service to receive real leads.
-              </p>
+              <Button type="submit" icon="send" className="btn--block" disabled={sending}>
+                {sending ? 'Sending…' : 'Send Message'}
+              </Button>
+              {submitError && <p className="field__error" role="alert">{submitError}</p>}
             </form>
           )}
         </div>

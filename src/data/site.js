@@ -9,8 +9,8 @@ export const site = {
   description:
     'We engineer mobile apps, web platforms, AI solutions, cloud infrastructure, Shopify stores, ERP/CRM systems, IoT and blockchain products for startups, SMBs and enterprises worldwide.',
   location: 'New York, London, Brazil · Serving 15+ countries',
-  email: 'Info@getspinup.biz',
-  phone: '+1(917) 399-8357',
+  email: 'simon@getspinup.biz',
+  phone: '+19173998357',
   bookingUrl: '/contact', // replace with your Calendly / booking link (full URL also works)
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
