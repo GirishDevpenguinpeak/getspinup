@@ -140,7 +140,7 @@
     position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: var(--space-1);
     padding: var(--space-4) var(--space-5) var(--space-5); background: var(--header-bg);
     border-bottom: 1px solid var(--border);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    /* -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); */
   }
   .mobile-menu__link { padding: var(--space-3) var(--space-2); color: var(--muted); font-size: 15px; border-radius: 8px; }
   .site-header.menu-open .mobile-menu__link { animation: heroIn .4s cubic-bezier(.22, 1, .36, 1) both; }

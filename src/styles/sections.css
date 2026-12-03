@@ -171,7 +171,7 @@
 .trust-bar__item small { color: var(--muted-2); font-size: 12px; }
 .stats-bar { padding: var(--space-9) 0; border-bottom: 1px solid var(--border); }
 .stats-bar__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--grid-gap); text-align: center; }
-.stats-bar__item strong { display: block; font-family: var(--font-display); font-size: 32px; font-weight: 800; }
+.stats-bar__item strong { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 800; }
 .stats-bar__item span { color: var(--muted-2); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; }
 
 /* ---------- Services ---------- */
@@ -236,7 +236,7 @@
 .why-us__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: var(--space-9); align-items: center; }
 .why-us__grid--wide { grid-template-columns: 1fr; }
 .why-us__grid--wide .why-us__list { grid-template-columns: repeat(2, 1fr); }
-.why-us__copy h2 { font-size: clamp(32px, 3.8vw, 46px); margin: var(--space-2) 0 var(--space-4); }
+.why-us__copy h2 { font-size: clamp(28px, 3.8vw, 46px); margin: var(--space-2) 0 var(--space-4); }
 .why-us__copy > p { color: var(--muted); font-size: 15px; margin-bottom: var(--space-6); }
 .why-us__list { display: grid; gap: var(--grid-gap); }
 .why-us__item { display: flex; gap: var(--space-4); padding: var(--card-pad); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; transition: border-color .2s; }
@@ -262,7 +262,7 @@
 /* ---------- Contact ---------- */
 .contact { background: radial-gradient(ellipse at 80% 0%, rgba(var(--accent-rgb),.08), transparent 50%), var(--bg-soft); border-top: 1px solid var(--border); }
 .contact__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: var(--space-9); }
-.contact__info h2 { font-size: clamp(32px, 4vw, 50px); margin: var(--space-2) 0 var(--space-4); }
+.contact__info h2 { font-size: clamp(28px, 4vw, 50px); margin: var(--space-2) 0 var(--space-4); }
 .contact__info > p { color: var(--muted); font-size: 15.5px; }
 .contact__perks { display: grid; gap: var(--space-4); margin: var(--space-6) 0; }
 .contact__info--compact .contact__perks { margin-top: 0; }
@@ -326,7 +326,8 @@
   .site-header.menu-open .mobile-menu__link{
     display:flex;
     align-items:center;
-    gap:10px
+    gap:10px;
+    font-size:16px;
   }
   .section{
     padding:70px 0px !important
@@ -334,6 +335,7 @@
   .final-cta{
     padding:60px 0px !important
   }
+  
 
 }
 

@@ -55,7 +55,7 @@
 /* ---------- Integrated growth engine ---------- */
 .growth-engine { background: radial-gradient(ellipse at 90% 5%, rgba(var(--gold-rgb), .12), transparent 48%), var(--bg); border-bottom: 1px solid var(--border); }
 .growth-engine__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-9); align-items: center; }
-.growth-engine__copy h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.13; font-weight: 800; margin-bottom: var(--space-5); }
+.growth-engine__copy h2 { font-size: clamp(28px, 4vw, 52px); line-height: 1.13; font-weight: 800; margin-bottom: var(--space-5); }
 .growth-engine__copy > p { color: var(--muted); font-size: 16.5px; line-height: 1.75; margin-bottom: var(--space-6); }
 .growth-engine__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .growth-engine__chips span {

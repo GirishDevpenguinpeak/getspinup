@@ -31,7 +31,7 @@
   --purple: #7a6a9c;
   --ink-rgb: 26, 26, 26;
   --danger: #b3261e;
-  --header-bg: rgba(250, 250, 250, 0.93);
+  --header-bg: rgba(250, 250, 250);
   --gradient-text: linear-gradient(100deg, #1a1a1a 8%, #db4040 58%, #ffd779 98%);
 
   /* Spacing scale — one 8px-based rhythm for the whole site */
@@ -87,7 +87,7 @@
   --purple: #b3a2d6;
   --ink-rgb: 255, 255, 255;
   --danger: #ff8a80;
-  --header-bg: rgba(26, 26, 26, 0.93);
+  --header-bg: rgba(26, 26, 26);
   --gradient-text: linear-gradient(100deg, #ffffff 8%, #ff857c 58%, #ffd779 98%);
   --shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
