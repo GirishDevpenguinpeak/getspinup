@@ -322,6 +322,22 @@
   .stats-bar__grid { grid-template-columns: repeat(3, 1fr); row-gap: var(--space-6); }
 }
 
+@media (max-width: 767px) {
+  .site-header.menu-open .mobile-menu__link{
+    display:flex;
+    align-items:center;
+    gap:10px
+  }
+  .section{
+    padding:70px 0px !important
+  }
+  .final-cta{
+    padding:60px 0px !important
+  }
+
+}
+
+
 @media (max-width: 700px) {
   .trust-bar__grid { grid-template-columns: 1fr 1fr; }
   .services-grid, .process-grid, .engagement-grid, .form-row { grid-template-columns: 1fr; }
