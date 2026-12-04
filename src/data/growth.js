@@ -27,8 +27,6 @@ export const guessVsTest = [
   },
 ]
 
-export const growthEngineChips = ['Launch', 'Test', 'Optimize', 'Automate', 'Scale']
-
 export const growthDashboard = {
   title: 'Growth Dashboard',
   status: 'Live',

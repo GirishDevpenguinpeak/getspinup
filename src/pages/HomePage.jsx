@@ -1,8 +1,7 @@
 import Hero from '../components/sections/Hero'
-import TrustBar from '../components/sections/TrustBar'
+import GrowthEngine from '../components/sections/GrowthEngine'
 import AudienceSwitch from '../components/sections/AudienceSwitch'
 import GuessVsTest from '../components/sections/GuessVsTest'
-import GrowthEngine from '../components/sections/GrowthEngine'
 import GrowthHowItWorks from '../components/sections/GrowthHowItWorks'
 import LaunchPackages from '../components/sections/LaunchPackages'
 import GrowthAddons from '../components/sections/GrowthAddons'
@@ -14,10 +13,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustBar />
+      <GrowthEngine />
       <AudienceSwitch />
       <GuessVsTest />
-      <GrowthEngine />
       <GrowthHowItWorks />
       <LaunchPackages />
       <GrowthAddons />

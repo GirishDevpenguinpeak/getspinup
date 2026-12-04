@@ -1,5 +1,14 @@
 import Icon from '../ui/Icon'
-import { growthEngineChips, growthDashboard } from '../../data/growth'
+import { growthDashboard } from '../../data/growth'
+
+const growthSteps = [
+  { icon: 'search', label: 'Learn' },
+  { icon: 'layers', label: 'Architect' },
+  { icon: 'rocket', label: 'Launch' },
+  { icon: 'target', label: 'Test' },
+  { icon: 'trending-up', label: 'Optimize' },
+  { icon: 'chart-column', label: 'Scale' },
+]
 
 function GrowthDashboard() {
   const xPositions = [77.7, 150.3, 223, 295.7, 368.3, 439.6]
@@ -74,8 +83,16 @@ export default function GrowthEngine() {
             <p>
               We don't just set things up — we launch your marketing, test what works, refine it with real data, and scale what drives revenue. Everything integrated.
             </p>
-            <div className="growth-engine__chips">
-              {growthEngineChips.map((chip) => <span key={chip}>{chip}</span>)}
+            <div className="hero-steps" aria-label="Our growth engine steps">
+              {growthSteps.map((step, index) => (
+                <div className="hero-steps__item" key={step.label}>
+                  <span className="hero-steps__icon">
+                    <Icon name={step.icon} size={16} />
+                    <i className="hero-steps__num" aria-hidden="true">{index + 1}</i>
+                  </span>
+                  <span className="hero-steps__label">{step.label}</span>
+                </div>
+              ))}
             </div>
           </div>
           <GrowthDashboard />

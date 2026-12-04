@@ -14,15 +14,6 @@ const techStack = [
   { icon: 'shield', label: 'Blockchain', detail: 'Secure ledgers' },
 ]
 
-const growthSteps = [
-  { icon: 'search', label: 'Learn' },
-  { icon: 'layers', label: 'Architect' },
-  { icon: 'rocket', label: 'Launch' },
-  { icon: 'target', label: 'Test' },
-  { icon: 'trending-up', label: 'Optimize' },
-  { icon: 'chart-column', label: 'Scale' },
-]
-
 function TechStackVisual() {
   const { orbitRef, nodeRefs } = useRingNodeScan(28)
 
@@ -110,17 +101,6 @@ export default function Hero() {
               <i>AK</i><i>JM</i><i>SR</i><i>DL</i>
             </span>
             <span><strong>4.9/5</strong> client rating from 300+ projects worldwide</span>
-          </div>
-          <div className="hero-steps" aria-label="Our growth engine steps">
-            {growthSteps.map((step, index) => (
-              <div className="hero-steps__item" key={step.label}>
-                <span className="hero-steps__icon">
-                  <Icon name={step.icon} size={16} />
-                  <i className="hero-steps__num" aria-hidden="true">{index + 1}</i>
-                </span>
-                <span className="hero-steps__label">{step.label}</span>
-              </div>
-            ))}
           </div>
         </div>
         <TechStackVisual />
