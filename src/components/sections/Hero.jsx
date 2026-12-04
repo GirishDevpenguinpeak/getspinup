@@ -1,7 +1,6 @@
 import Button from '../ui/Button'
 import Icon from '../ui/Icon'
 import useRingNodeScan from '../../hooks/useRingNodeScan'
-import { site } from '../../data/site'
 import { totalCategories, totalServices } from '../../data/services'
 
 const techStack = [
@@ -15,16 +14,13 @@ const techStack = [
   { icon: 'shield', label: 'Blockchain', detail: 'Secure ledgers' },
 ]
 
-const serviceTags = [
-  { icon: 'smartphone', label: 'Apps' },
-  { icon: 'globe', label: 'Web' },
-  { icon: 'brain', label: 'AI' },
-  { icon: 'cloud', label: 'Cloud' },
-  { icon: 'shopping-bag', label: 'Commerce' },
-  { icon: 'database', label: 'ERP / CRM' },
-  { icon: 'workflow', label: 'Zoho' },
-  { icon: 'layers', label: 'Odoo' },
-  { icon: 'zap', label: 'GHL' },
+const growthSteps = [
+  { icon: 'search', label: 'Learn' },
+  { icon: 'layers', label: 'Architect' },
+  { icon: 'rocket', label: 'Launch' },
+  { icon: 'target', label: 'Test' },
+  { icon: 'trending-up', label: 'Optimize' },
+  { icon: 'chart-column', label: 'Scale' },
 ]
 
 function TechStackVisual() {
@@ -92,19 +88,19 @@ export default function Hero() {
         <div className="hero__content">
           <span className="hero__eyebrow"><Icon name="cpu" size={14} /> Your Entire Tech &amp; Marketing Partner</span>
           <h1>
-            Your Entire<br />
-            <span className="gradient-text">Technology Stack.</span><br />
-            One Trusted Partner.
+            <span className="gradient-text">
+              We Discover, Build, Optimize, &amp; Scale Your Business For Success
+            </span>
           </h1>
-          <p className="hero__lead">
-            Mobile apps, web platforms, AI, cloud, Shopify, ERP/CRM, Zoho, Odoo, GHL, IoT and blockchain — {totalServices} specialized
-            services from one accountable team, {site.location.split(' · ')[1]}.
+          <p className="hero__subhead gradient-text">
+            Using Fast, Deployable IT &amp; Marketing Engines with Business-Ready Expert Support, for
+            Your Company’s Growth.
           </p>
-          <div className="hero__service-tags" aria-label="Services at a glance">
-            {serviceTags.map((tag) => (
-              <span key={tag.label}><Icon name={tag.icon} size={16} /> {tag.label}</span>
-            ))}
-          </div>
+          <p className="hero__lead">
+            Certified Experts in Mobile apps, web platforms, AI, SEO, Shopify, ERP/CRM, Zoho, Digital
+            Ads, SMM, IoT and blockchain — 67 specialized services from one accountable team, Serving
+            15+ countries.
+          </p>
           <div className="hero__actions">
             <Button to="/services" icon="arrow-right">Explore Services</Button>
             <Button to="/case-studies" variant="ghost" icon="arrow-up-right">View Case Studies</Button>
@@ -114,6 +110,17 @@ export default function Hero() {
               <i>AK</i><i>JM</i><i>SR</i><i>DL</i>
             </span>
             <span><strong>4.9/5</strong> client rating from 300+ projects worldwide</span>
+          </div>
+          <div className="hero-steps" aria-label="Our growth engine steps">
+            {growthSteps.map((step, index) => (
+              <div className="hero-steps__item" key={step.label}>
+                <span className="hero-steps__icon">
+                  <Icon name={step.icon} size={16} />
+                  <i className="hero-steps__num" aria-hidden="true">{index + 1}</i>
+                </span>
+                <span className="hero-steps__label">{step.label}</span>
+              </div>
+            ))}
           </div>
         </div>
         <TechStackVisual />

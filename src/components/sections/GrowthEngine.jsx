@@ -70,7 +70,7 @@ export default function GrowthEngine() {
       <div className="container">
         <div className="growth-engine__grid">
           <div className="growth-engine__copy reveal d1">
-            <h2>We Build and Optimize Your <span className="gradient-text">Integrated Growth Engine</span></h2>
+            <h2>We Build <span className="gradient-text">Integrated Growth Engines</span> for Extreme Sales Efficiency</h2>
             <p>
               We don't just set things up — we launch your marketing, test what works, refine it with real data, and scale what drives revenue. Everything integrated.
             </p>

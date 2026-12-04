@@ -20,7 +20,6 @@ export default function LaunchPackages() {
               </span>
               <h3>{plan.name}</h3>
               <p className="growth-plan__sub">{plan.sub}</p>
-              <p className="growth-plan__price">{plan.price}</p>
               <ul>
                 {plan.features.map((feature) => (
                   <li key={feature}><Icon name="check" size={14} strokeWidth={2.4} /> {feature}</li>
