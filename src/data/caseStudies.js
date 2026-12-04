@@ -4,7 +4,7 @@
  * Figures are taken from the client's Google Search Console / Google Analytics reports.
  */
 
-export const caseStudyPhone = '+91 8200691281'
+export const caseStudyPhone = '+19173998357'
 
 // Shared laptop frame from the original case studies. The website screenshot is layered inside it.
 export const caseStudyLaptopFrame = '/assets/case-laptop-frame.png'
