@@ -36,7 +36,6 @@ export default function CaseStudiesPage() {
         subtitle={`Real searches, real constraints, measurable outcomes. Browse ${caseStudies.length} SEO case studies across local search, AI visibility, content and conversion.`}
         visual={heroVisuals.caseStudies}
       />
-
       <StatsBar />
 
       <section className="section case-page">
