@@ -138,8 +138,7 @@ export default function Hero() {
             </span>
           </h1>
           <p className="hero__subhead gradient-text">
-            Using Fast, Deployable IT &amp; Marketing Engines with Business-Ready Expert Support, for
-            Your Company’s Growth.
+            Modular Technology Strategies, Hyper-Focused Marketing &amp; Entrepreneurial Expertise to Accelerate Business Growth.
           </p>
           <p className="hero__lead">
             Certified Experts in Mobile apps, web platforms, AI, SEO, Shopify, ERP/CRM, Zoho, Digital
