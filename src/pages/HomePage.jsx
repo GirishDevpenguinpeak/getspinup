@@ -1,6 +1,5 @@
 import Hero from '../components/sections/Hero'
 import GrowthEngine from '../components/sections/GrowthEngine'
-import AudienceSwitch from '../components/sections/AudienceSwitch'
 import GuessVsTest from '../components/sections/GuessVsTest'
 import GrowthHowItWorks from '../components/sections/GrowthHowItWorks'
 import LaunchPackages from '../components/sections/LaunchPackages'
@@ -14,7 +13,6 @@ export default function HomePage() {
     <>
       <Hero />
       <GrowthEngine />
-      <AudienceSwitch />
       <GuessVsTest />
       <GrowthHowItWorks />
       <LaunchPackages />

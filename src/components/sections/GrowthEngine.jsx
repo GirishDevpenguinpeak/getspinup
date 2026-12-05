@@ -1,3 +1,4 @@
+import BuildTerminal from '../ui/BuildTerminal'
 import Icon from '../ui/Icon'
 import { growthDashboard } from '../../data/growth'
 
@@ -69,6 +70,28 @@ function GrowthDashboard() {
           ))}
         </div>
       </div>
+
+      <BuildTerminal />
+    </div>
+  )
+}
+
+function GrowthSteps() {
+  return (
+    <div className="growth-steps">
+      <div className="container">
+        <div className="hero-steps reveal" aria-label="Our growth engine steps">
+          {growthSteps.map((step, index) => (
+            <div className="hero-steps__item" key={step.label}>
+              <span className="hero-steps__icon">
+                <Icon name={step.icon} size={16} />
+                <i className="hero-steps__num" aria-hidden="true">{index + 1}</i>
+              </span>
+              <span className="hero-steps__label">{step.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }
@@ -83,21 +106,11 @@ export default function GrowthEngine() {
             <p>
               We don't just set things up — we launch your marketing, test what works, refine it with real data, and scale what drives revenue. Everything integrated.
             </p>
-            <div className="hero-steps" aria-label="Our growth engine steps">
-              {growthSteps.map((step, index) => (
-                <div className="hero-steps__item" key={step.label}>
-                  <span className="hero-steps__icon">
-                    <Icon name={step.icon} size={16} />
-                    <i className="hero-steps__num" aria-hidden="true">{index + 1}</i>
-                  </span>
-                  <span className="hero-steps__label">{step.label}</span>
-                </div>
-              ))}
-            </div>
           </div>
           <GrowthDashboard />
         </div>
       </div>
+      <GrowthSteps />
     </section>
   )
 }

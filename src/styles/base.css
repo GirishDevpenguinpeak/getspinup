@@ -159,8 +159,8 @@ svg { display: block; flex-shrink: 0; }
 .hero-tech__pulse-ring { -webkit-animation: techPulse 3.2s ease-out infinite; }
 .hero-tech__core { -webkit-animation: corePulse 3.6s ease-in-out infinite; }
 .hero-tech__node { -webkit-animation: nodeFloat 5s ease-in-out var(--float-delay, 0s) infinite, nodeScan 28s linear calc(var(--scan-at, 56s) - 28s) infinite; }
-.hero-tech__terminal { -webkit-animation: panelIn .9s cubic-bezier(.22, 1, .36, 1) .3s both; }
-.hero-tech__terminal-body p { -webkit-animation: techLineIn .55s ease both; }
+.build-terminal { -webkit-animation: panelIn .9s cubic-bezier(.22, 1, .36, 1) .3s both; }
+.build-terminal__body p { -webkit-animation: techLineIn .55s ease both; }
 .gradient-text { -webkit-animation: gradientShift 9s ease-in-out infinite alternate; }
 .page-hero__top { -webkit-animation: heroIn .6s cubic-bezier(.22, 1, .36, 1) both; }
 .page-hero h1 { -webkit-animation: heroIn .75s cubic-bezier(.22, 1, .36, 1) .08s both; }
@@ -183,8 +183,8 @@ svg { display: block; flex-shrink: 0; }
   html:not(.motion-on) .hero__actions, html:not(.motion-on) .hero__meta,
   html:not(.motion-on) .hero-tech, html:not(.motion-on) .hero-tech__core,
   html:not(.motion-on) .hero-tech__node, html:not(.motion-on) .hero-tech__ring,
-  html:not(.motion-on) .hero-tech__pulse-ring, html:not(.motion-on) .hero-tech__terminal,
-  html:not(.motion-on) .hero-tech__terminal-body p, html:not(.motion-on) .page-enter,
+  html:not(.motion-on) .hero-tech__pulse-ring, html:not(.motion-on) .build-terminal,
+  html:not(.motion-on) .build-terminal__body p, html:not(.motion-on) .page-enter,
   html:not(.motion-on) .page-hero__top, html:not(.motion-on) .page-hero h1,
   html:not(.motion-on) .page-hero p, html:not(.motion-on) .page-hero__visual,
   html:not(.motion-on) .orbit-field__ring, html:not(.motion-on) .orbit-field__core,
