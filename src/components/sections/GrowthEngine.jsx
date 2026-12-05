@@ -11,9 +11,46 @@ const growthSteps = [
   { icon: 'chart-column', label: 'Scale' },
 ]
 
-function GrowthDashboard() {
-  const xPositions = [77.7, 150.3, 223, 295.7, 368.3, 439.6]
+/** Turns 0–100 values into a line across a 200 × 40 box. */
+function trendPath(points) {
+  const step = 200 / (points.length - 1)
+  return points
+    .map((value, index) => `${index ? 'L' : 'M'}${(index * step).toFixed(1)},${(38 - value * 0.36).toFixed(1)}`)
+    .join(' ')
+}
 
+function ModuleTrend({ module, delay }) {
+  const line = trendPath(module.points)
+  const gradientId = `growth-trend-${module.tone}`
+
+  return (
+    <div className={`growth-dashboard__module growth-dashboard__module--${module.tone}`}>
+      <span className="growth-dashboard__module-name">
+        <i><Icon name={module.icon} size={15} /></i>
+        {module.label}
+      </span>
+      <svg
+        className="growth-dashboard__trend"
+        viewBox="0 0 200 40"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={`${module.label} trending upwards`}
+        style={{ animationDelay: `${delay}s` }}
+      >
+        <defs>
+          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="currentColor" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={`${line} L200,40 L0,40 Z`} fill={`url(#${gradientId})`} />
+        <path d={line} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </div>
+  )
+}
+
+function GrowthDashboard() {
   return (
     <div className="growth-dashboard reveal d2">
       <span className="growth-dashboard__glow" />
@@ -40,34 +77,16 @@ function GrowthDashboard() {
           ))}
         </div>
 
-        <div className="growth-dashboard__chart">
-          <svg viewBox="0 0 446 112" preserveAspectRatio="none" role="img" aria-label="Growth trend from February to July">
-            <defs>
-              <linearGradient id="growth-area-gradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.34" />
-                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              className="growth-dashboard__area"
-              d={`${growthDashboard.chartPath} L441,77 L5,77 Z`}
-              fill="url(#growth-area-gradient)"
-            />
-            <path className="growth-dashboard__line" d={growthDashboard.chartPath} fill="none" />
-            {growthDashboard.months.map((month, index) => (
-              <text className="growth-dashboard__month" x={xPositions[index]} y="103" textAnchor="middle" key={month}>
-                {month}
-              </text>
-            ))}
-          </svg>
+        <div className="growth-dashboard__modules">
+          {growthDashboard.modules.map((module, index) => (
+            <ModuleTrend module={module} delay={0.2 + index * 0.25} key={module.label} />
+          ))}
         </div>
 
-        <div className="growth-dashboard__bars">
-          {growthDashboard.bars.map((width, index) => (
-            <span className="growth-dashboard__bar" key={width}>
-              <i style={{ width: `${width}%`, animationDelay: `${index * 0.2}s` }} />
-            </span>
-          ))}
+        <div className="growth-dashboard__months" aria-hidden="true">
+          <span>
+            {growthDashboard.months.map((month) => <b key={month}>{month}</b>)}
+          </span>
         </div>
       </div>
 

@@ -36,8 +36,21 @@ export const growthDashboard = {
     { icon: 'mail', label: 'Campaigns', value: '6 Active', tone: 'red' },
   ],
   months: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
-  chartPath: 'M5,64.7C29.2,63.3,53.4,62,77.7,60.5C101.9,59.1,126.1,58.1,150.3,55.9C174.6,53.7,198.8,49.8,223,47.2C247.2,44.5,271.4,42.8,295.7,40C319.9,37.1,344.1,34.7,368.3,30.2C392.6,25.7,416.8,19.3,441,13',
-  bars: [75, 50, 66],
+  /* Illustrative trend lines, 0–100: uneven ups and downs with an overall rise. */
+  modules: [
+    {
+      icon: 'smartphone', label: 'Mobile App', tone: 'accent',
+      points: [14, 34, 20, 46, 28, 53, 37, 29, 64, 42, 70, 48, 62, 84, 57, 88, 72, 98],
+    },
+    {
+      icon: 'globe', label: 'Web Platform', tone: 'gold',
+      points: [26, 11, 40, 28, 16, 49, 62, 38, 51, 74, 52, 45, 80, 60, 75, 94, 74, 99],
+    },
+    {
+      icon: 'megaphone', label: 'Marketing Module', tone: 'red',
+      points: [10, 38, 23, 12, 47, 31, 64, 44, 28, 59, 79, 56, 47, 85, 63, 95, 78, 97],
+    },
+  ],
 }
 
 export const growthHowItWorks = [

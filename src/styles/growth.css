@@ -117,14 +117,28 @@
 .growth-dashboard__metric--red .growth-dashboard__metric-icon { color: var(--accent-soft); }
 .growth-dashboard__metric strong { display: block; font-family: var(--font-display); font-size: 20px; }
 .growth-dashboard__metric small { display: block; color: rgba(255, 255, 255, .6); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; margin-top: 3px; }
-.growth-dashboard__chart { height: 126px; padding: var(--space-2); border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .07); }
-.growth-dashboard__chart svg { display: block; width: 100%; height: 100%; }
-.growth-dashboard__line { stroke: var(--brand-gold); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: chartDraw 1.8s cubic-bezier(.22, 1, .36, 1) .35s forwards; }
-.growth-dashboard__area { opacity: 0; animation: areaIn 1s ease .7s forwards; }
-.growth-dashboard__month { fill: rgba(255, 255, 255, .55); font-size: 10px; font-family: var(--font-body); }
-.growth-dashboard__bars { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
-.growth-dashboard__bar { flex: 1; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
-.growth-dashboard__bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand-red), var(--brand-gold)); transform: scaleX(0); transform-origin: left center; animation: barSlide 1s cubic-bezier(.22, 1, .36, 1) forwards; }
+/* One row per module, each with its own trend line. */
+.growth-dashboard__modules { display: grid; gap: var(--space-2); }
+.growth-dashboard__module, .growth-dashboard__months {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: var(--space-3);
+  padding: 0 var(--space-3);
+}
+.growth-dashboard__module { padding-top: var(--space-2); padding-bottom: var(--space-2); border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .07); }
+.growth-dashboard__module--accent { color: #4cc49a; }
+.growth-dashboard__module--gold { color: var(--brand-gold); }
+.growth-dashboard__module--red { color: #f06565; }
+.growth-dashboard__module-name { display: flex; align-items: center; gap: var(--space-2); color: #ffffff; font-size: 12px; font-weight: 700; line-height: 1.3; }
+.growth-dashboard__module-name i { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; border-radius: 8px; background: rgba(255, 255, 255, .07); }
+.growth-dashboard__module--accent i { color: #4cc49a; }
+.growth-dashboard__module--gold i { color: var(--brand-gold); }
+.growth-dashboard__module--red i { color: #f06565; }
+.growth-dashboard__trend { display: block; width: 100%; height: 42px; clip-path: inset(0 100% 0 0); }
+.growth-dashboard.visible .growth-dashboard__trend { animation: trendReveal 1.7s cubic-bezier(.4, 0, .2, 1) both; }
+.growth-dashboard__months { margin-top: 6px; border: 1px solid transparent; border-width: 0 1px; }
+.growth-dashboard__months span { grid-column: 2; display: flex; justify-content: space-between; }
+.growth-dashboard__months b { color: rgba(255, 255, 255, .5); font-size: 10px; font-weight: 500; }
+/* Extra room at the foot of the card is what the terminal overlaps, so it never hides a graph. */
+.growth-dashboard__card { padding-bottom: 46px; }
 
 /* The live build terminal overlaps the dashboard's lower right corner. */
 .growth-dashboard .build-terminal { align-self: flex-end; width: min(86%, 370px); margin: -34px -40px 0 0;
@@ -409,9 +423,8 @@
 /* ---------- Motion ---------- */
 @keyframes chartDraw { to { stroke-dashoffset: 0; } }
 @keyframes areaIn { to { opacity: 1; } }
-@keyframes barSlide { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes trendReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes trackDot { to { left: 100%; } }
-@-webkit-keyframes barSlide { from { -webkit-transform: scaleX(0); } to { -webkit-transform: scaleX(1); } }
 @-webkit-keyframes trackDot { to { left: 100%; } }
 
 @media (max-width: 1000px) {
@@ -434,8 +447,21 @@
 @media (max-width: 700px) {
   .growth-guess__grid { grid-template-columns: 1fr; }
   .growth-steps { padding: var(--space-5) 0; }
-  .growth-dashboard__metrics { grid-template-columns: 1fr; }
-  .growth-dashboard { min-height: 420px; }
+  /* The three metrics stay side by side in compact tiles, so the dashboard stays short on phones. */
+  .growth-dashboard__metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .growth-dashboard__metric { padding: var(--space-2) var(--space-1); }
+  .growth-dashboard__metric-icon { width: 28px; height: 28px; border-radius: 8px; margin-bottom: 4px; }
+  .growth-dashboard__metric-icon svg { width: 17px; height: 17px; }
+  .growth-dashboard__metric strong { font-size: 16px; line-height: 1.3; white-space: nowrap; }
+  .growth-dashboard__metric small { font-size: 8.5px; letter-spacing: .04em; margin-top: 1px; }
+  .growth-dashboard { min-height: 0; }
+  .growth-dashboard__modules { gap: 6px; }
+  .growth-dashboard__module, .growth-dashboard__months { grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-2); padding-left: var(--space-2); padding-right: var(--space-2); }
+  .growth-dashboard__module { padding-top: 6px; padding-bottom: 6px; }
+  .growth-dashboard__module-name { gap: 6px; font-size: 10.5px; }
+  .growth-dashboard__module-name i { width: 24px; height: 24px; border-radius: 7px; }
+  .growth-dashboard__trend { height: 34px; }
+  .growth-dashboard__months b { font-size: 9px; }
   .growth-addons__grid { grid-template-columns: 1fr; }
   .growth-addon, .growth-addon--wide { grid-column: auto; flex-direction: column; }
   .growth-addon--wide .growth-addon__head,
@@ -470,8 +496,13 @@
 }
 
 @media (max-width: 440px) {
-  .growth-dashboard__card { padding: var(--space-4); }
+  .growth-dashboard__card { padding: var(--space-4) var(--space-4) 44px; }
   .growth-dashboard__ring { display: none; }
+  .growth-dashboard__head { gap: var(--space-2); margin-bottom: var(--space-4); }
+  .growth-dashboard__brand { gap: 6px; }
+  .growth-dashboard__spark { width: 26px; height: 26px; flex-shrink: 0; }
+  .growth-dashboard__brand strong { font-size: 12px; margin-left: 0; }
+  .growth-dashboard__status { flex-shrink: 0; white-space: nowrap; padding: 4px 8px; }
   .growth-addon, .growth-addon--wide { flex-wrap: nowrap; }
   .testimonial__card { padding: var(--space-4); }
   /* .testimonial blockquote { min-height: 190px; } */

@@ -134,7 +134,9 @@ export default function Hero() {
           <span className="hero__eyebrow"><Icon name="cpu" size={14} /> Your Entire Tech &amp; Marketing Partner</span>
           <h1>
             <span className="gradient-text">
-              We Discover, Build, Optimize, &amp; Scale Your Business For Success
+              We Discover, Build, Optimize,<br className="hero__break" />{' '}
+              &amp; Scale Your Business<br className="hero__break" />{' '}
+              For Success
             </span>
           </h1>
           <p className="hero__subhead gradient-text">
