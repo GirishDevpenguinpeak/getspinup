@@ -1,6 +1,6 @@
 import Hero from '../components/sections/Hero'
 import GrowthEngine from '../components/sections/GrowthEngine'
-import GuessVsTest from '../components/sections/GuessVsTest'
+import ThreeEngines from '../components/sections/ThreeEngines'
 import GrowthHowItWorks from '../components/sections/GrowthHowItWorks'
 import LaunchPackages from '../components/sections/LaunchPackages'
 import GrowthAddons from '../components/sections/GrowthAddons'
@@ -13,7 +13,7 @@ export default function HomePage() {
     <>
       <Hero />
       <GrowthEngine />
-      <GuessVsTest />
+      <ThreeEngines />
       <GrowthHowItWorks />
       <LaunchPackages />
       <GrowthAddons />

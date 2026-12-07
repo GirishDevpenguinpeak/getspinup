@@ -83,13 +83,13 @@ body { overflow-x: clip; }
 .section.in-view :is(
   .trust-bar__item, .stats-bar__item, .feature-card, .process-card,
   .engagement-card, .why-us__card, .service-card, .case-card,
-  .growth-guess__card, .growth-engine__card,
+  .three-engines__card, .growth-engine__card,
   .growth-plan, .growth-addon, .growth-retainer, .growth-how__card,
   .testimonial__card, .case-detail__result, .case-detail__story-block,
   .case-detail__step, .case-detail__browser, .case-detail__chart
 ) { animation: cardRise .7s cubic-bezier(.22, 1, .36, 1) both; }
 .section.in-view :is(.feature-card, .process-card, .engagement-card, .case-card,
-  .growth-guess__card, .growth-plan, .growth-how__card):hover {
+  .three-engines__card, .growth-plan, .growth-how__card):hover {
   transform: translateY(-7px);
   border-color: rgba(var(--accent-rgb), .45);
   box-shadow: 0 20px 55px rgba(var(--accent-rgb), .16);
@@ -97,14 +97,14 @@ body { overflow-x: clip; }
 
 /* ---------- Icons pop in, then breathe ---------- */
 .section.in-view :is(
-  .trust-bar__icon, .growth-guess__icon, .growth-engine__step-icon,
+  .trust-bar__icon, .three-engines__icon, .growth-engine__step-icon,
   .growth-plan__icon, .growth-addon__icon, .growth-retainer__icon,
   .services-panel__icon, .why-us__icon, .process-card__icon,
   .engagement-card__icon, .feature-card__icon,
   .case-detail__result-icon, .case-detail__step-icon
 ),
 .reveal.visible :is(
-  .trust-bar__icon, .growth-guess__icon, .growth-engine__step-icon,
+  .trust-bar__icon, .three-engines__icon, .growth-engine__step-icon,
   .growth-plan__icon, .growth-addon__icon, .growth-retainer__icon,
   .services-panel__icon, .why-us__icon, .process-card__icon,
   .engagement-card__icon, .feature-card__icon

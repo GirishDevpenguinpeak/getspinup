@@ -134,13 +134,12 @@ export default function Hero() {
           <span className="hero__eyebrow"><Icon name="cpu" size={14} /> Your Entire Tech &amp; Marketing Partner</span>
           <h1>
             <span className="gradient-text">
-              We Discover, Build, Optimize,<br className="hero__break" />{' '}
-              &amp; Scale Your Business<br className="hero__break" />{' '}
-              For Success
+              Discover Your Business Growth Potential
             </span>
           </h1>
+          {/* Non-breaking spaces keep each two-word phrase together when the line wraps. */}
           <p className="hero__subhead gradient-text">
-            Modular Technology Strategies, Hyper-Focused Marketing &amp; Entrepreneurial Expertise to Accelerate Business Growth.
+            Business&nbsp;Systems. Growth&nbsp;Hacking. Entrepreneurial&nbsp;Expertise.
           </p>
           <p className="hero__lead">
             Certified Experts in Mobile apps, web platforms, AI, SEO, Shopify, ERP/CRM, Zoho, Digital

@@ -1,32 +1,5 @@
 /** Content for the homepage growth sections — copy matches the supplied brief word-for-word. */
 
-export const guessVsTest = [
-  {
-    icon: 'input-pointer',
-    badge: 'Not Converting',
-    title: "Website Doesn't Convert",
-    text: 'Traffic comes in, but nothing turns into leads or revenue.',
-  },
-  {
-    icon: 'users',
-    badge: 'Not Tracked',
-    title: "Leads Aren't Tracked",
-    text: 'Potential customers disappear without follow-up or data.',
-  },
-  {
-    icon: 'megaphone',
-    badge: 'Not Measured',
-    title: 'Marketing Is a Guessing Game',
-    text: 'No testing, no data, no iteration — just random posts and hope.',
-  },
-  {
-    icon: 'eye',
-    badge: 'Not Visible',
-    title: 'No Performance Visibility',
-    text: "You can't see what's working, so you can't improve it.",
-  },
-]
-
 export const growthDashboard = {
   title: 'Growth Dashboard',
   status: 'Live',
@@ -256,3 +229,35 @@ export const testimonials = [
     rating: 4.9,
   },
 ]
+
+export const threeEngines = {
+  subtitle: 'Everything your business needs to build, attract customers, and grow.',
+  intro: 'We integrate business infrastructure, performance marketing, and entrepreneurial expertise into one coordinated growth system.',
+  engines: [
+    {
+      number: '01',
+      icon: 'workflow',
+      label: 'BUSINESS SYSTEMS',
+      title: 'Build the Foundation.',
+      text: 'Deploy the technology and operational infrastructure that keeps your business connected, efficient, and ready to scale.',
+      tags: ['Technology', 'CRM', 'Automation', 'Websites', 'Integrations', 'Operations'],
+    },
+    {
+      number: '02',
+      icon: 'chart-column',
+      label: 'GROWTH MINDSET & MARKETING',
+      title: 'Drive Measurable Growth.',
+      text: 'Launch targeted campaigns, acquire customers, improve conversions, and optimize performance using real data.',
+      tags: ['Campaigns', 'Acquisition', 'Conversion', 'Analytics', 'Optimization'],
+    },
+    {
+      number: '03',
+      icon: 'rocket',
+      label: 'ENTREPRENEURIAL EXPERTISE',
+      title: "Accelerate What's Possible.",
+      text: 'Bring business-building experience, strategic guidance, and accelerator partnerships to turn opportunities into sustainable growth.',
+      tags: ['Business Development', 'Strategy', 'Mentorship', 'Accelerator Partnerships'],
+    },
+  ],
+  closing: 'Not three separate services. One connected approach to building and growing your business.',
+}
