@@ -4,7 +4,7 @@
  */
 export const site = {
   brand: 'SPINUP',
-  brandName: 'SpinUp Technologies',
+  brandName: 'SpinUp biz',
   title: 'SpinUp — End-to-End Technology Services',
   description:
     'We engineer mobile apps, web platforms, AI solutions, cloud infrastructure, Shopify stores, ERP/CRM systems, IoT and blockchain products for startups, SMBs and enterprises worldwide.',
@@ -13,9 +13,11 @@ export const site = {
   phone: '+19173998357',
   bookingUrl: '/contact', // replace with your Calendly / booking link (full URL also works)
   socials: [
+    { label: 'Facebook', href: 'https://www.facebook.com/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { label: 'X / Twitter', href: 'https://x.com/' },
-    { label: 'Behance', href: 'https://www.behance.net/' },
+    { label: 'X', href: 'https://x.com/' },
+    { label: 'YouTube', href: 'https://www.youtube.com/' },
   ],
 }
 

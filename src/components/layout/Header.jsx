@@ -18,7 +18,13 @@ export default function Header() {
   useEffect(() => setMenuOpen(false), [pathname])
 
   const renderLink = (link, className, onClick) => (
-    <NavLink key={link.label} to={link.to} className={navClass(className)} onClick={onClick}>
+    <NavLink
+      key={link.label}
+      to={link.to}
+      end={link.to === '/'}
+      className={navClass(className)}
+      onClick={onClick}
+    >
       {link.label}
       {link.external && <Icon name="arrow-up-right" size={13} className="nav-link__external" />}
     </NavLink>

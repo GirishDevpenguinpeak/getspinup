@@ -1,5 +1,6 @@
 /** Every nav item is a real route — no hash scrolling. */
 export const navLinks = [
+  { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
   { label: 'Process', to: '/process' },
   { label: 'Case Study', to: '/case-studies', external: true },

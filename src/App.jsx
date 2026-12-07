@@ -8,6 +8,8 @@ import FAQPage from './pages/FAQPage'
 import ContactPage from './pages/ContactPage'
 import CaseStudiesPage from './pages/CaseStudiesPage'
 import CaseStudyDetailPage from './pages/CaseStudyDetailPage'
+import TermsPage from './pages/TermsPage'
+import PrivacyPage from './pages/PrivacyPage'
 import NotFoundPage from './pages/NotFoundPage'
 import { useReveal } from './hooks/useReveal'
 
@@ -24,6 +26,8 @@ export default function App() {
         <Route path="why-us" element={<WhyUsPage />} />
         <Route path="faq" element={<FAQPage />} />
         <Route path="contact" element={<ContactPage />} />
+        <Route path="terms" element={<TermsPage />} />
+        <Route path="privacy" element={<PrivacyPage />} />
         <Route path="case-studies" element={<CaseStudiesPage />} />
         <Route path="case-studies/:slug" element={<CaseStudyDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
